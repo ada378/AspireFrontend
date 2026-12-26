@@ -13,6 +13,7 @@ export default function Navbar() {
     { name: 'Services', path: '/services' },
     { name: 'Catalogue', path: '/catalogue', isBadge: 'Pricing' },
     { name: 'Portfolio', path: '/portfolio' },
+    { name: 'Blog', path: '/blog' },
     { name: 'Contact', path: '/contact' }
   ];
 
@@ -48,14 +49,14 @@ export default function Navbar() {
           </Link>
 
           {/* 2. Center: Desktop Nav Links (strictly one line, corporate refined styling) */}
-          <nav className="hidden lg:flex items-center gap-1 xl:gap-2 flex-nowrap shrink-0">
+          <nav className="hidden xl:flex items-center gap-0.5 2xl:gap-2 flex-nowrap shrink-0">
             {navLinks.map((link) => {
               const active = isActive(link.path);
               return (
                 <Link
                   key={link.name}
                   to={link.path}
-                  className={`inline-flex items-center gap-1.5 px-3 py-2 text-xs xl:text-sm font-semibold rounded-xl whitespace-nowrap transition-all ${
+                  className={`inline-flex items-center gap-1.5 px-2.5 2xl:px-3 py-2 text-sm font-semibold rounded-xl whitespace-nowrap transition-all ${
                     active
                       ? 'text-[#008cf0] bg-blue-50/90 font-bold border border-blue-200/80 shadow-2xs'
                       : link.isAdminBadge
@@ -80,14 +81,14 @@ export default function Navbar() {
           </nav>
 
           {/* 3. Right: Quick Action Buttons (strictly one line) */}
-          <div className="hidden lg:flex items-center gap-3 shrink-0 flex-nowrap">
+          <div className="hidden xl:flex items-center gap-2 2xl:gap-3 shrink-0 flex-nowrap">
             <a
               href={`tel:${companyInfo.phoneClean}`}
               className="inline-flex items-center gap-2 text-xs font-bold px-3.5 py-2.5 rounded-xl text-slate-800 hover:text-[#008cf0] bg-slate-50 hover:bg-blue-50/80 border border-slate-200 hover:border-blue-200 transition-all shadow-2xs whitespace-nowrap"
               title="Call Aspire MediaTech Lucknow HQ"
             >
               <Phone className="w-3.5 h-3.5 text-emerald-600" />
-              <span>Call</span>
+              <span className="sr-only 2xl:not-sr-only">Call</span>
             </a>
 
             <Link
@@ -100,7 +101,7 @@ export default function Navbar() {
           </div>
 
           {/* 4. Mobile Actions (Call icon & Hamburger) */}
-          <div className="lg:hidden flex items-center gap-2 shrink-0">
+          <div className="xl:hidden flex items-center gap-2 shrink-0">
             <a
               href={`tel:${companyInfo.phoneClean}`}
               className="p-2.5 rounded-xl bg-blue-50 text-[#008cf0] border border-blue-200 shadow-2xs"
@@ -123,7 +124,7 @@ export default function Navbar() {
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="lg:hidden bg-white border-b border-slate-200 px-4 pt-3 pb-6 space-y-2 shadow-lg animate-fadeIn">
+        <div className="xl:hidden bg-white border-b border-slate-200 px-4 pt-3 pb-6 space-y-2 shadow-lg animate-fadeIn">
           {navLinks.map((link) => (
             <Link
               key={link.name}

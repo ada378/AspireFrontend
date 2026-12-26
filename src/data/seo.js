@@ -1,5 +1,6 @@
 import { companyInfo } from './companyInfo';
 import { servicePages } from './servicePages';
+import { blogPosts } from './blogPosts';
 
 export const SITE_URL = 'https://www.aspiremediatechsolution.in';
 
@@ -47,6 +48,22 @@ for (const s of servicePages) {
     description: s.description,
     name: s.navLabel,
     service: s
+  };
+}
+
+pages['/blog'] = {
+  title: 'Website & Marketing Guides | Aspire MediaTech Lucknow',
+  description:
+    'Guides for business owners in Lucknow on website budgets, SEO, Google Ads, online stores and video, from the team at Aspire MediaTech Solutions.',
+  name: 'Blog'
+};
+
+for (const p of blogPosts) {
+  pages[`/blog/${p.slug}`] = {
+    title: p.seoTitle,
+    description: p.description,
+    name: p.title,
+    post: p
   };
 }
 
@@ -122,6 +139,7 @@ export function getJsonLd(pathname) {
     });
   } else {
     const trail = [{ name: 'Home', path: '/' }];
+    if (seo.post) trail.push({ name: 'Blog', path: '/blog' });
     if (seo.service) trail.push({ name: 'Services', path: '/services' });
     trail.push({ name: seo.name, path: seo.path });
     graph.push({
@@ -144,6 +162,19 @@ export function getJsonLd(pathname) {
       url: seo.canonical,
       provider: { '@id': BUSINESS_ID },
       areaServed: { '@type': 'City', name: 'Lucknow' }
+    });
+  }
+  if (seo.post) {
+    graph.push({
+      '@type': 'BlogPosting',
+      headline: seo.post.title,
+      description: seo.description,
+      datePublished: seo.post.date,
+      dateModified: seo.post.updated || seo.post.date,
+      image: `${SITE_URL}/og-image.jpg`,
+      mainEntityOfPage: seo.canonical,
+      author: { '@id': BUSINESS_ID },
+      publisher: { '@id': BUSINESS_ID }
     });
   }
   return { '@context': 'https://schema.org', '@graph': graph };

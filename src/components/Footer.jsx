@@ -52,6 +52,7 @@ export default function Footer() {
               <li><Link to="/services" className="hover:text-[#008cf0] transition-colors">Full Services</Link></li>
               <li><Link to="/catalogue" className="hover:text-emerald-400 transition-colors flex items-center gap-1 font-semibold text-slate-200">Digital Catalogue <span className="text-[10px] bg-emerald-500/20 text-emerald-400 px-1.5 py-0.5 rounded font-bold">Official</span></Link></li>
               <li><Link to="/portfolio" className="hover:text-[#008cf0] transition-colors">Portfolio & Work</Link></li>
+              <li><Link to="/blog" className="hover:text-[#008cf0] transition-colors">Blog</Link></li>
               <li><Link to="/contact" className="hover:text-[#008cf0] transition-colors">Contact Office</Link></li>
             </ul>
           </div>

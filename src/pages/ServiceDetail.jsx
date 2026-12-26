@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 import { ArrowRight, CheckCircle2, PhoneCall } from 'lucide-react';
 import { companyInfo } from '../data/companyInfo';
 import { getServicePage, servicePages } from '../data/servicePages';
+import { blogPosts } from '../data/blogPosts';
 import NotFound from './NotFound';
 
 const wrap = 'w-full mx-auto px-4 sm:px-6 lg:px-10';
@@ -90,6 +91,12 @@ export default function ServiceDetail() {
             </div>
           ))}
         </div>
+        {blogPosts.filter((p) => p.relatedService === page.slug).map((p) => (
+          <p key={p.slug} className="text-slate-600">
+            Guide:{' '}
+            <Link to={`/blog/${p.slug}`} className="text-blue-700 font-semibold underline underline-offset-2">{p.title}</Link>
+          </p>
+        ))}
       </section>
 
       <section className={`${wrap} space-y-6`}>

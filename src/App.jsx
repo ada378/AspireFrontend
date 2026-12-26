@@ -15,6 +15,8 @@ import DigitalCatalogue from './pages/DigitalCatalogue';
 import Portfolio from './pages/Portfolio';
 import Contact from './pages/Contact';
 import ServiceDetail from './pages/ServiceDetail';
+import Blog from './pages/Blog';
+import BlogPost from './pages/BlogPost';
 import NotFound from './pages/NotFound';
 
 // Visitors never need the admin code, so it loads only on /admin
@@ -54,6 +56,8 @@ export default function App() {
           <Route path="/catalogue" element={<DigitalCatalogue />} />
           <Route path="/portfolio" element={<Portfolio />} />
           <Route path="/contact" element={<Contact />} />
+          <Route path="/blog" element={<Blog />} />
+          <Route path="/blog/:slug" element={<BlogPost />} />
           <Route path="/admin" element={<Suspense fallback={null}><Admin /></Suspense>} />
           <Route path="*" element={<NotFound />} />
         </Routes>
