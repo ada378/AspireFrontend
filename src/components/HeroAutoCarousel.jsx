@@ -90,7 +90,7 @@ export default function HeroAutoCarousel() {
 
             {/* Subhead */}
             <p className="text-slate-600 text-base sm:text-lg leading-relaxed max-w-2xl">
-              Aspire MediaTech Solutions is a trusted Digital Marketing Agency and Software Development Company in Lucknow. We build custom websites, mobile apps, SEO, Google Ads, and Meta Ads for growing businesses across Lucknow.
+              Aspire MediaTech Solutions is a trusted Digital Marketing Agency and Software Development Company in Lucknow. We build custom websites, mobile apps, SEO, Google Ads, and Meta Ads for growing businesses across Lucknow. Our office is in Sushant Golf City, near Lulu Mall.
             </p>
 
             {/* CTAs */}
@@ -140,6 +140,8 @@ export default function HeroAutoCarousel() {
                 <img
                   src={active.image}
                   alt={active.title}
+                  width="1000"
+                  height="667"
                   key={active.id}
                   onError={(e) => {
                     e.currentTarget.src = 'https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?w=1000&auto=format&fit=crop&q=80';

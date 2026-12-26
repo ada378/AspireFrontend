@@ -1,0 +1,142 @@
+import { companyInfo } from './companyInfo';
+import { servicePages } from './servicePages';
+
+export const SITE_URL = 'https://www.aspiremediatechsolution.in';
+
+const pages = {
+  '/': {
+    title: 'Digital Marketing Agency Near Lulu Mall, Lucknow | Aspire',
+    description:
+      'Digital marketing agency in Sushant Golf City, near Lulu Mall, Lucknow. SEO, Google and Meta Ads, websites from ₹8,000 and apps. Call +91 91940 35877.'
+  },
+  '/about': {
+    title: 'About Aspire MediaTech Solutions, Lucknow',
+    description:
+      'Meet Aspire MediaTech Solutions, a software development and digital marketing company at Felix Square, Sushant Golf City, near Lulu Mall, Lucknow.',
+    name: 'About'
+  },
+  '/services': {
+    title: 'Web, App & Digital Marketing Services in Lucknow',
+    description:
+      'Website and app development, e-commerce stores, Google and Meta Ads, video editing and graphic design in Lucknow, with prices and timelines for each service.',
+    name: 'Services'
+  },
+  '/catalogue': {
+    title: 'Website, App & Marketing Prices | Aspire MediaTech',
+    description:
+      'See prices for websites, mobile apps, online stores, SEO, Google and Meta Ads, reels and logo design. Build your own estimate online.',
+    name: 'Catalogue'
+  },
+  '/portfolio': {
+    title: 'Website & App Projects | Aspire MediaTech Lucknow',
+    description:
+      'Browse website, mobile app, e-commerce and marketing solutions by Aspire MediaTech Solutions for healthcare, retail, food, education and fitness.',
+    name: 'Portfolio'
+  },
+  '/contact': {
+    title: 'Contact Aspire MediaTech | Near Lulu Mall, Lucknow',
+    description:
+      'Call +91 91940 35877 or visit 203 A, Felix Square, Sushant Golf City, near Lulu Mall, Lucknow. Open Monday to Saturday, 9:30 AM to 7:30 PM.',
+    name: 'Contact'
+  }
+};
+
+for (const s of servicePages) {
+  pages[`/services/${s.slug}`] = {
+    title: s.title,
+    description: s.description,
+    name: s.navLabel,
+    service: s
+  };
+}
+
+export const indexablePaths = Object.keys(pages);
+
+export function getSeo(pathname) {
+  const path = pathname.replace(/\/+$/, '') || '/';
+  const page = pages[path];
+  if (page) return { ...page, path, canonical: `${SITE_URL}${path}` };
+  return {
+    path,
+    title: path === '/admin' ? 'Admin | Aspire MediaTech' : 'Page Not Found | Aspire MediaTech',
+    description: '',
+    noindex: true
+  };
+}
+
+const BUSINESS_ID = `${SITE_URL}/#business`;
+
+// aggregateRating is left out on purpose: Google does not allow a business to
+// mark up its own rating on its own site.
+const business = {
+  '@type': 'ProfessionalService',
+  '@id': BUSINESS_ID,
+  name: companyInfo.name,
+  url: `${SITE_URL}/`,
+  logo: `${SITE_URL}/logo-512.png`,
+  image: `${SITE_URL}/og-image.jpg`,
+  telephone: companyInfo.phoneClean,
+  email: companyInfo.email,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: '1st Floor, 203 A, Felix Square, Sushant Golf City, Ansal API, Near Lulu Mall',
+    addressLocality: 'Lucknow',
+    addressRegion: 'Uttar Pradesh',
+    postalCode: companyInfo.pincode,
+    addressCountry: 'IN'
+  },
+  geo: { '@type': 'GeoCoordinates', latitude: 26.7814331, longitude: 80.9871667 },
+  hasMap: companyInfo.gmbSearchUrl,
+  openingHoursSpecification: {
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+    opens: '09:30',
+    closes: '19:30'
+  },
+  areaServed: [
+    { '@type': 'City', name: 'Lucknow' },
+    { '@type': 'Country', name: 'India' }
+  ]
+};
+
+export function getJsonLd(pathname) {
+  const seo = getSeo(pathname);
+  if (seo.noindex) return null;
+  const graph = [business];
+
+  if (seo.path === '/') {
+    graph.push({
+      '@type': 'WebSite',
+      '@id': `${SITE_URL}/#website`,
+      url: `${SITE_URL}/`,
+      name: companyInfo.name,
+      publisher: { '@id': BUSINESS_ID }
+    });
+  } else {
+    const trail = [{ name: 'Home', path: '/' }];
+    if (seo.service) trail.push({ name: 'Services', path: '/services' });
+    trail.push({ name: seo.name, path: seo.path });
+    graph.push({
+      '@type': 'BreadcrumbList',
+      itemListElement: trail.map((t, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        name: t.name,
+        item: `${SITE_URL}${t.path}`
+      }))
+    });
+  }
+
+  if (seo.service) {
+    graph.push({
+      '@type': 'Service',
+      name: seo.service.h1,
+      serviceType: seo.service.navLabel,
+      description: seo.description,
+      url: seo.canonical,
+      provider: { '@id': BUSINESS_ID },
+      areaServed: { '@type': 'City', name: 'Lucknow' }
+    });
+  }
+  return { '@context': 'https://schema.org', '@graph': graph };
+}

@@ -20,7 +20,7 @@ export default function WelcomePopup() {
     if (!hasSeenPopup) {
       const timer = setTimeout(() => {
         setIsOpen(true);
-      }, 1500);
+      }, 30000); // Let visitors read first; Google can demote pages with instant popups
       return () => clearTimeout(timer);
     }
   }, []);

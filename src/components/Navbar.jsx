@@ -29,19 +29,19 @@ export default function Navbar() {
           
           {/* 1. Left: Brand & Crisp Single-Circle Logo */}
           <Link to="/" className="flex items-center gap-3 sm:gap-4 shrink-0 group">
-            <div className="w-16 h-16 sm:w-20 sm:h-20 lg:w-[80px] lg:h-[80px] rounded-full bg-white border border-slate-200 shadow-md group-hover:border-[#008cf0] group-hover:shadow-lg transition-all duration-300 flex items-center justify-center shrink-0 overflow-hidden">
+            <div className="w-12 h-12 sm:w-20 sm:h-20 lg:w-[80px] lg:h-[80px] rounded-full bg-white border border-slate-200 shadow-md group-hover:border-[#008cf0] group-hover:shadow-lg transition-all duration-300 flex items-center justify-center shrink-0 overflow-hidden">
               <img 
-                src="/logo.jpeg" 
+                src="/logo-192.png" width="192" height="192" 
                 alt="Aspire MediaTech Solutions Logo" 
                 className="w-full h-full object-cover scale-105 transform group-hover:scale-110 transition-transform duration-300"
               />
             </div>
             
             <div className="flex flex-col justify-center leading-tight">
-              <span className="font-black text-xl sm:text-2xl lg:text-[26px] tracking-tight text-slate-900 whitespace-nowrap group-hover:text-[#008cf0] transition-colors">
+              <span className="font-black text-base min-[400px]:text-xl sm:text-2xl lg:text-[26px] tracking-tight text-slate-900 whitespace-nowrap group-hover:text-[#008cf0] transition-colors">
                 ASPIRE <span className="text-[#008cf0]">MEDIATECH</span>
               </span>
-              <span className="text-[10px] sm:text-[11px] font-bold tracking-[0.18em] text-emerald-600 uppercase whitespace-nowrap mt-1">
+              <span className="text-[8px] min-[400px]:text-[10px] sm:text-[11px] font-bold tracking-[0.12em] sm:tracking-[0.18em] text-emerald-600 uppercase whitespace-nowrap mt-1">
                 INNOVATE • OPTIMIZE • GROW
               </span>
             </div>

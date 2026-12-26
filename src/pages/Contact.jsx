@@ -90,7 +90,7 @@ export default function Contact() {
             <div className="rounded-3xl bg-white border border-slate-200 p-8 space-y-6 shadow-sm">
               <div className="flex items-center gap-3 pb-6 border-b border-slate-100">
                 <div className="w-14 h-14 rounded-full border border-slate-200 shadow-sm overflow-hidden flex items-center justify-center bg-white shrink-0">
-                  <img src="/logo.jpeg" alt="Aspire MediaTech Logo" className="w-full h-full object-cover scale-105" />
+                  <img src="/logo-192.png" width="192" height="192" alt="Aspire MediaTech Logo" className="w-full h-full object-cover scale-105" />
                 </div>
                 <div>
                   <h3 className="text-lg font-bold text-slate-900">Aspire MediaTech Solutions</h3>

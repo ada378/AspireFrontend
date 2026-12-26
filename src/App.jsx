@@ -1,5 +1,6 @@
-import React, { useEffect } from 'react';
+import React, { Suspense, lazy, useEffect } from 'react';
 import { Routes, Route, useLocation } from 'react-router-dom';
+import Seo from './components/Seo';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import FloatingWhatsApp from './components/FloatingWhatsApp';
@@ -13,7 +14,11 @@ import Services from './pages/Services';
 import DigitalCatalogue from './pages/DigitalCatalogue';
 import Portfolio from './pages/Portfolio';
 import Contact from './pages/Contact';
-import Admin from './pages/Admin';
+import ServiceDetail from './pages/ServiceDetail';
+import NotFound from './pages/NotFound';
+
+// Visitors never need the admin code, so it loads only on /admin
+const Admin = lazy(() => import('./pages/Admin'));
 
 // Scroll to top on every route navigation
 function ScrollToTop() {
@@ -35,6 +40,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900 selection:bg-brand-blue selection:text-white">
+      <Seo />
       <SparkleCursor />
       <PageLoader />
       <ScrollToTop />
@@ -44,11 +50,12 @@ export default function App() {
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
           <Route path="/services" element={<Services />} />
+          <Route path="/services/:slug" element={<ServiceDetail />} />
           <Route path="/catalogue" element={<DigitalCatalogue />} />
           <Route path="/portfolio" element={<Portfolio />} />
           <Route path="/contact" element={<Contact />} />
-          <Route path="/admin" element={<Admin />} />
-          <Route path="*" element={<Home />} />
+          <Route path="/admin" element={<Suspense fallback={null}><Admin /></Suspense>} />
+          <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
       <Footer />

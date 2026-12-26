@@ -126,6 +126,7 @@ export default function Portfolio() {
               <div>
                 <div className="relative h-56 overflow-hidden bg-slate-100">
                   <img
+                    loading="lazy"
                     src={project.image}
                     alt={project.title}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"

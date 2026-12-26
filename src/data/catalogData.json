@@ -536,6 +536,18 @@
       "icon": "TrendingUp",
       "items": [
         {
+          "title": "SEO Monthly Plan",
+          "price": "Rs. 10,000 / Month",
+          "platform": "Google Search",
+          "features": [
+            "Keyword research for your services and city",
+            "On-page SEO: titles, descriptions, headings & content",
+            "Technical SEO checks: speed, indexing & sitemap",
+            "Google Business Profile optimization",
+            "Monthly performance report"
+          ]
+        },
+        {
           "title": "Meta Ads Basic Setup Only",
           "price": "Rs. 3,000 (One-Time)",
           "platform": "Meta (Facebook + Instagram)",

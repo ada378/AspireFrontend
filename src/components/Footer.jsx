@@ -15,7 +15,7 @@ export default function Footer() {
           <div className="lg:col-span-2 space-y-4">
             <Link to="/" className="flex items-center gap-3">
               <div className="w-14 h-14 rounded-full bg-white border border-slate-700 shadow-md flex items-center justify-center shrink-0 overflow-hidden">
-                <img src="/logo.jpeg" alt="Aspire MediaTech Logo" className="w-full h-full object-cover scale-105" />
+                <img src="/logo-192.png" width="192" height="192" alt="Aspire MediaTech Logo" className="w-full h-full object-cover scale-105" />
               </div>
               <div>
                 <span className="font-extrabold text-xl tracking-tight text-white">
@@ -60,11 +60,12 @@ export default function Footer() {
           <div className="space-y-3">
             <h4 className="text-white font-bold text-sm uppercase tracking-wider">Capabilities</h4>
             <ul className="space-y-2 text-sm">
-              <li><Link to="/services" className="hover:text-[#008cf0] transition-colors">Website & MERN Apps</Link></li>
-              <li><Link to="/services" className="hover:text-[#008cf0] transition-colors">Android & iOS Apps</Link></li>
-              <li><Link to="/services" className="hover:text-[#008cf0] transition-colors">Shopify & WooCommerce</Link></li>
-              <li><Link to="/services" className="hover:text-[#008cf0] transition-colors">Meta & Google Ads</Link></li>
-              <li><Link to="/services" className="hover:text-[#008cf0] transition-colors">Short Reels & Videos</Link></li>
+              <li><Link to="/services/website-development" className="hover:text-[#008cf0] transition-colors">Website & MERN Apps</Link></li>
+              <li><Link to="/services/mobile-app-development" className="hover:text-[#008cf0] transition-colors">Android & iOS Apps</Link></li>
+              <li><Link to="/services/ecommerce-development" className="hover:text-[#008cf0] transition-colors">Shopify & WooCommerce</Link></li>
+              <li><Link to="/services/seo-services" className="hover:text-[#008cf0] transition-colors">SEO Services</Link></li>
+              <li><Link to="/services/google-meta-ads" className="hover:text-[#008cf0] transition-colors">Meta & Google Ads</Link></li>
+              <li><Link to="/services/video-editing-graphic-design" className="hover:text-[#008cf0] transition-colors">Short Reels & Videos</Link></li>
               <li><Link to="/catalogue" className="text-emerald-400 hover:underline flex items-center gap-1 font-medium">Market Dominator Plan (₹65k) <ArrowUpRight className="w-3 h-3" /></Link></li>
             </ul>
           </div>

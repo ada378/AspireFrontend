@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import catalogData from '../data/catalogData.json';
+import { servicePages } from '../data/servicePages';
 import MotionReveal from '../components/MotionReveal';
 import { 
   Code, Smartphone, ShoppingCart, Video, Palette, TrendingUp, 
@@ -33,14 +34,25 @@ export default function Services() {
           Lucknow Digital Marketing & Software Services
         </div>
         <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 tracking-tight">
-          Best Digital Marketing & <br />
+          Web, App & Digital Marketing <br />
           <span className="text-gradient-blue-green">
-            Software Development in Lucknow
+            Services in Lucknow
           </span>
         </h1>
         <p className="text-slate-600 text-base sm:text-lg max-w-3xl mx-auto">
           Custom websites, mobile apps, SEO, Google Ads, and Meta Ads tailored for startups and businesses across Lucknow.
         </p>
+        <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+          {servicePages.map((s) => (
+            <Link
+              key={s.slug}
+              to={`/services/${s.slug}`}
+              className="px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-800 text-sm font-bold hover:border-brand-blue hover:text-brand-blue transition-colors"
+            >
+              {s.navLabel}
+            </Link>
+          ))}
+        </div>
       </section>
 
       {/* Category Tabs */}

@@ -1,14 +1,11 @@
 {
   "version": 2,
+  "cleanUrls": true,
+  "trailingSlash": false,
   "rewrites": [
     {
       "source": "/api/:match*",
       "destination": "https://aspirebackend-16hn.onrender.com/api/:match*"
-    },
-    {
-      "source": "/((?!api/|.*\\..*).*)",
-      "destination": "/index.html"
     }
   ]
 }
-

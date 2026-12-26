@@ -15,6 +15,7 @@ export default function Home() {
   const serviceCards = [
     {
       icon: Code,
+      slug: 'website-development',
       title: 'Web & Custom Applications',
       price: 'Starting ₹8,000',
       desc: 'High-speed, conversion-focused websites, MERN web applications, client portals & custom software.',
@@ -22,6 +23,7 @@ export default function Home() {
     },
     {
       icon: Smartphone,
+      slug: 'mobile-app-development',
       title: 'Mobile App Development',
       price: 'Starting ₹20,000',
       desc: 'Native & cross-platform Android & iOS apps with real-time GPS, maps & payment gateway integration.',
@@ -29,6 +31,7 @@ export default function Home() {
     },
     {
       icon: ShoppingCart,
+      slug: 'ecommerce-development',
       title: 'E-Commerce Infrastructure',
       price: 'Starting ₹12,000',
       desc: 'Shopify Plus, WooCommerce custom architectures, Amazon & Flipkart brand stores and ad setup.',
@@ -36,6 +39,7 @@ export default function Home() {
     },
     {
       icon: TrendingUp,
+      slug: 'google-meta-ads',
       title: 'Meta & Google Ads Management',
       price: 'Starting ₹3,000',
       desc: 'Data-driven high ROAS campaigns, search ads, dynamic retargeting, and budget optimization.',
@@ -43,6 +47,7 @@ export default function Home() {
     },
     {
       icon: Video,
+      slug: 'video-editing-graphic-design',
       title: 'Short Reels & Video Production',
       price: 'Starting ₹800/video',
       desc: 'High-engagement Instagram reels, YouTube long-form editing, promo videos & motion graphics.',
@@ -50,6 +55,7 @@ export default function Home() {
     },
     {
       icon: Palette,
+      slug: 'video-editing-graphic-design',
       title: 'Brand Identity & UI/UX Systems',
       price: 'Starting ₹2,000',
       desc: 'Distinctive logo design, complete brand identity guidelines, social media assets & Figma systems.',
@@ -184,7 +190,7 @@ export default function Home() {
                   </div>
 
                   <h3 className="text-xl font-bold text-slate-900 mb-2 group-hover:text-brand-blue transition-colors">
-                    {srv.title}
+                    <Link to={`/services/${srv.slug}`}>{srv.title}</Link>
                   </h3>
 
                   <p className="text-slate-600 text-sm leading-relaxed mb-6">
@@ -430,6 +436,9 @@ export default function Home() {
                 <div className="relative h-48 overflow-hidden bg-slate-100">
                   <img
                     src={project.image}
+                    loading="lazy"
+                    width="800"
+                    height="533"
                     alt={project.title}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
@@ -483,10 +492,10 @@ export default function Home() {
                 <Building2 className="w-3.5 h-3.5 text-emerald-300" /> Felix Square, Near Lulu Mall, Lucknow
               </span>
               <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
-                Need Digital Marketing or Software Development in Lucknow?
+                Digital Marketing Agency Near Lulu Mall, Sushant Golf City
               </h2>
               <p className="text-blue-50 text-base sm:text-lg leading-relaxed">
-                Visit our Lucknow office at Felix Square, Sushant Golf City or call us today for website development, mobile apps, SEO, and Meta/Google Ads.
+                Our office is on the 1st floor of Felix Square, Sushant Golf City. Visit us Monday to Saturday, 9:30 AM to 7:30 PM, or call to talk about websites, mobile apps, SEO, and Meta or Google Ads.
               </p>
               <div className="pt-2 flex flex-col sm:flex-row items-center gap-4">
                 <Link

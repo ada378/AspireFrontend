@@ -52,7 +52,7 @@ export default function MotionReveal({
   return (
     <div
       ref={ref}
-      className={className}
+      className={`motion-reveal ${className}`}
       style={{
         opacity: isVisible ? 1 : 0,
         transform: isVisible ? 'translate3d(0, 0, 0) scale(1)' : getInitialTransform(),
