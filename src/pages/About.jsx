@@ -116,6 +116,35 @@ export default function About() {
         </section>
       </MotionReveal>
 
+      {/* Founder */}
+      <section className="w-full mx-auto px-4 sm:px-6 lg:px-10">
+        <div className="grid grid-cols-1 md:grid-cols-[340px_1fr] gap-8 md:gap-12 items-center max-w-5xl mx-auto">
+          <img
+            src={companyInfo.founder.photo}
+            alt={`${companyInfo.founder.name}, founder of Aspire MediaTech Solutions, Lucknow`}
+            width="680"
+            height="680"
+            loading="lazy"
+            className="w-full max-w-sm mx-auto rounded-2xl object-cover border border-slate-200 shadow-card"
+          />
+          <div className="space-y-4">
+            <h2 className="text-3xl font-extrabold text-slate-900 leading-tight">
+              Meet our founder, {companyInfo.founder.name}
+            </h2>
+            <p className="text-slate-600 text-base sm:text-lg leading-relaxed">
+              {companyInfo.founder.name} is the founder of Aspire MediaTech Solutions and brings {companyInfo.founder.experience} of experience to the company. He leads it from our office at Felix Square, near Lulu Mall, Lucknow.
+            </p>
+            <Link
+              to="/contact"
+              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-brand-blue hover:bg-blue-600 text-white font-bold text-sm"
+            >
+              <span>Talk to us about your project</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
       {/* Vision, Mission, Values */}
       <MotionReveal direction="up" delay={100}>
         <section className="w-full mx-auto px-4 sm:px-6 lg:px-10">

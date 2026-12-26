@@ -12,7 +12,7 @@ const pages = {
   '/about': {
     title: 'About Aspire MediaTech Solutions, Lucknow',
     description:
-      'Meet Aspire MediaTech Solutions, a software development and digital marketing company at Felix Square, Sushant Golf City, near Lulu Mall, Lucknow.',
+      'Aspire MediaTech Solutions is a software and digital marketing company near Lulu Mall, Lucknow, founded by Rajdeep Singh, who has 10 years of experience.',
     name: 'About'
   },
   '/services': {
@@ -86,6 +86,14 @@ const business = {
     addressCountry: 'IN'
   },
   geo: { '@type': 'GeoCoordinates', latitude: 26.7814331, longitude: 80.9871667 },
+  founder: {
+    '@type': 'Person',
+    '@id': `${SITE_URL}/about#founder`,
+    name: companyInfo.founder.name,
+    jobTitle: companyInfo.founder.role,
+    image: `${SITE_URL}${companyInfo.founder.photo}`,
+    url: `${SITE_URL}/about`
+  },
   hasMap: companyInfo.gmbSearchUrl,
   openingHoursSpecification: {
     '@type': 'OpeningHoursSpecification',
