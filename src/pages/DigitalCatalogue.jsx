@@ -4,6 +4,8 @@ import {
   Download, Search, CheckCircle2, Calculator, ArrowRight,
   Sparkles, X, Send, Crown, HelpCircle
 } from 'lucide-react';
+import PrivacyNote from '../components/PrivacyNote';
+import { track } from '../analytics';
 import { getApiUrl } from '../config/api';
 
 export default function DigitalCatalogue() {
@@ -76,6 +78,7 @@ export default function DigitalCatalogue() {
 
       const resData = await response.json();
       if (resData.success) {
+        track('generate_lead', { form: 'quote' });
         setQuoteSuccessMsg(`Estimate ID: ${resData.quoteId}. Our Lucknow consulting team will reach out with your proposal within 2 hours!`);
         setSelectedForQuote([]);
         setQuoteFormData({ name: '', email: '', phone: '', notes: '' });
@@ -519,6 +522,7 @@ export default function DigitalCatalogue() {
                   </>
                 )}
               </button>
+              <PrivacyNote />
             </form>
           </div>
         </div>

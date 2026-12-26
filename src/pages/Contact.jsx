@@ -6,6 +6,7 @@ import {
   MessageCircle, Building2, ShieldCheck, Download, Sparkles,
   ArrowUpRight, Navigation
 } from 'lucide-react';
+import PrivacyNote from '../components/PrivacyNote';
 import { track } from '../analytics';
 import { getApiUrl } from '../config/api';
 
@@ -303,6 +304,7 @@ export default function Contact() {
                     </>
                   )}
                 </button>
+                <PrivacyNote />
               </form>
             </div>
           </div>

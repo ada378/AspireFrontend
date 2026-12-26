@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { X, CheckCircle2, Phone } from 'lucide-react';
 import { companyInfo } from '../data/companyInfo';
+import PrivacyNote from './PrivacyNote';
 import { track } from '../analytics';
 import { getApiUrl } from '../config/api';
 
@@ -181,6 +182,7 @@ export default function WelcomePopup() {
             >
               {submitting ? 'Submitting...' : 'Request Call Back'}
             </button>
+            <PrivacyNote />
 
             <div className="flex items-center justify-between pt-1 text-xs text-slate-500">
               <a

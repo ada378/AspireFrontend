@@ -17,6 +17,7 @@ import Contact from './pages/Contact';
 import ServiceDetail from './pages/ServiceDetail';
 import Blog from './pages/Blog';
 import BlogPost from './pages/BlogPost';
+import PrivacyPolicy from './pages/PrivacyPolicy';
 import NotFound from './pages/NotFound';
 
 // Visitors never need the admin code, so it loads only on /admin
@@ -58,6 +59,7 @@ export default function App() {
           <Route path="/contact" element={<Contact />} />
           <Route path="/blog" element={<Blog />} />
           <Route path="/blog/:slug" element={<BlogPost />} />
+          <Route path="/privacy-policy" element={<PrivacyPolicy />} />
           <Route path="/admin" element={<Suspense fallback={null}><Admin /></Suspense>} />
           <Route path="*" element={<NotFound />} />
         </Routes>

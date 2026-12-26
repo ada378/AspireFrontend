@@ -51,6 +51,13 @@ for (const s of servicePages) {
   };
 }
 
+pages['/privacy-policy'] = {
+  title: 'Privacy Policy | Aspire MediaTech Solutions',
+  description:
+    'What information Aspire MediaTech Solutions collects on this website, how we use it, who handles it, and how to ask us to correct or delete it.',
+  name: 'Privacy Policy'
+};
+
 pages['/blog'] = {
   title: 'Website & Marketing Guides | Aspire MediaTech Lucknow',
   description:
