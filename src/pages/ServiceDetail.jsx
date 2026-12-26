@@ -102,7 +102,7 @@ export default function ServiceDetail() {
       <section className={`${wrap} space-y-6`}>
         <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900">Visit us in Lucknow</h2>
         <p className="text-slate-600 max-w-3xl">
-          {companyInfo.address}. We are open Monday to Saturday, 9:30 AM to 7:30 PM.
+          {companyInfo.address}. We are open Monday to Saturday, 10 AM to 6 PM.
         </p>
         <div className="flex flex-wrap gap-3">
           {servicePages.filter((s) => s.slug !== page.slug).map((s) => (

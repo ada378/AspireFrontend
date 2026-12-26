@@ -150,7 +150,7 @@ export default function Contact() {
                   <div>
                     <h4 className="font-bold text-slate-900">Office Hours & Turnaround</h4>
                     <p className="text-slate-600 text-xs mt-1">
-                      Monday - Saturday: 9:30 AM - 7:30 PM IST <br />
+                      Monday - Saturday: 10:00 AM - 6:00 PM IST <br />
                       Response Guarantee: Within 2 Hours
                     </p>
                   </div>
@@ -351,7 +351,7 @@ export default function Contact() {
               </a>
 
               <a
-                href={companyInfo.gmbSearchUrl}
+                href={companyInfo.directionsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-[#008cf0] hover:bg-blue-600 text-white text-xs font-bold transition-all shadow-md"

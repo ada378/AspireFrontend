@@ -171,7 +171,7 @@ export default function HeroAutoCarousel() {
                     className="px-3 py-1.5 rounded-full bg-white/95 hover:bg-white text-slate-900 border border-amber-300 text-xs font-bold shadow-lg flex items-center gap-1.5 hover:scale-105 transition-all cursor-pointer"
                     title="Review Aspire MediaTech on Google"
                   >
-                    <span className="text-amber-500 font-bold">★ 4.9</span>
+                    <span className="text-amber-500 font-bold">★ 5.0</span>
                     <span className="text-amber-900 font-extrabold text-[11px] bg-amber-100 px-1.5 py-0.5 rounded">Review</span>
                   </a>
                 </div>
@@ -234,7 +234,7 @@ export default function HeroAutoCarousel() {
                 title="Write a Google Review"
               >
                 <span className="text-amber-500 font-black">★</span>
-                <span>Review Us on Google (4.9★)</span>
+                <span>Review Us on Google (5.0★)</span>
               </a>
             </div>
 

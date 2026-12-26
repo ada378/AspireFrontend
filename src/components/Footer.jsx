@@ -163,7 +163,7 @@ export default function Footer() {
                 </a>
 
                 <a
-                  href={companyInfo.gmbSearchUrl}
+                  href={companyInfo.directionsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#008cf0] to-blue-600 hover:from-blue-600 hover:to-[#008cf0] text-white text-xs font-bold transition-all shadow-md"

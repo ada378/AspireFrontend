@@ -23,7 +23,8 @@ export const companyInfo = {
   googleReviewUrl: "https://g.page/r/CcguJuOua4lFEAI/review",
   googleReviewUrl: "https://g.page/r/CcguJuOua4lFEAI/review",
   mapEmbedUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3385.6012343108514!2d80.98716667521958!3d26.78143307672545!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x399be56c204af0a9%3A0x45896baee3262ec8!2sAspire%20MediaTech%20Solutions!5e1!3m2!1sen!2sin!4v1795459051751!5m2!1sen!2sin",
-  gmbSearchUrl: "https://www.google.com/maps/place/Aspire+MediaTech+Solutions/@26.7814331,80.9871667,17z",
+  gmbSearchUrl: "https://www.google.com/maps?cid=5010654459305799368",
+  directionsUrl: "https://www.google.com/maps/dir/?api=1&destination=Aspire+MediaTech+Solutions+Lucknow&destination_place_id=ChIJqfBKIGzlmzkRyC4m465riUU",
   social: {
     instagram: "https://www.instagram.com/aspire_mediatech",
     facebook: "https://www.facebook.com/people/Aspire-MediaTech/61590105936765/",

@@ -37,7 +37,7 @@ const pages = {
   '/contact': {
     title: 'Contact Aspire MediaTech | Near Lulu Mall, Lucknow',
     description:
-      'Call +91 91940 35877 or visit 203 A, Felix Square, Sushant Golf City, near Lulu Mall, Lucknow. Open Monday to Saturday, 9:30 AM to 7:30 PM.',
+      'Call +91 91940 35877 or visit 203 A, Felix Square, Sushant Golf City, near Lulu Mall, Lucknow. Open Monday to Saturday, 10 AM to 6 PM.',
     name: 'Contact'
   }
 };
@@ -109,7 +109,7 @@ const business = {
     postalCode: companyInfo.pincode,
     addressCountry: 'IN'
   },
-  geo: { '@type': 'GeoCoordinates', latitude: 26.7814331, longitude: 80.9871667 },
+  geo: { '@type': 'GeoCoordinates', latitude: 26.7814331, longitude: 80.9897416 },
   founder: {
     '@type': 'Person',
     '@id': `${SITE_URL}/about#founder`,
@@ -123,8 +123,8 @@ const business = {
   openingHoursSpecification: {
     '@type': 'OpeningHoursSpecification',
     dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
-    opens: '09:30',
-    closes: '19:30'
+    opens: '10:00',
+    closes: '18:00'
   },
   areaServed: [
     { '@type': 'City', name: 'Lucknow' },
