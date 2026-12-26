@@ -24,6 +24,12 @@ export const companyInfo = {
   googleReviewUrl: "https://g.page/r/CcguJuOua4lFEAI/review",
   mapEmbedUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3385.6012343108514!2d80.98716667521958!3d26.78143307672545!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x399be56c204af0a9%3A0x45896baee3262ec8!2sAspire%20MediaTech%20Solutions!5e1!3m2!1sen!2sin!4v1795459051751!5m2!1sen!2sin",
   gmbSearchUrl: "https://www.google.com/maps/place/Aspire+MediaTech+Solutions/@26.7814331,80.9871667,17z",
+  social: {
+    instagram: "https://www.instagram.com/aspire_mediatech",
+    facebook: "https://www.facebook.com/people/Aspire-MediaTech/61590105936765/",
+    // A personal profile, so seo.js leaves it out of the company's sameAs list
+    linkedin: "https://www.linkedin.com/in/ashutosh-chand-4a7ab4210"
+  },
   founder: {
     name: "Rajdeep Singh",
     role: "Founder",

@@ -111,6 +111,7 @@ const business = {
     image: `${SITE_URL}${companyInfo.founder.photo}`,
     url: `${SITE_URL}/about`
   },
+  sameAs: [companyInfo.social.instagram, companyInfo.social.facebook],
   hasMap: companyInfo.gmbSearchUrl,
   openingHoursSpecification: {
     '@type': 'OpeningHoursSpecification',

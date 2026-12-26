@@ -1,7 +1,13 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { MapPin, Phone, Mail, Globe, ArrowUpRight, Download, ShieldCheck, Navigation } from 'lucide-react';
+import { MapPin, Phone, Mail, Globe, ArrowUpRight, Download, ShieldCheck, Navigation, Instagram, Facebook, Linkedin } from 'lucide-react';
 import { companyInfo } from '../data/companyInfo';
+
+const socialLinks = [
+  { label: 'Instagram', href: companyInfo.social.instagram, icon: Instagram },
+  { label: 'Facebook', href: companyInfo.social.facebook, icon: Facebook },
+  { label: 'LinkedIn', href: companyInfo.social.linkedin, icon: Linkedin }
+];
 
 export default function Footer() {
   return (
@@ -40,6 +46,21 @@ export default function Footer() {
                 <Download className="w-3.5 h-3.5 text-emerald-400" />
                 <span>Download 21-Page Catalog PDF</span>
               </a>
+            </div>
+
+            <div className="flex items-center gap-3">
+              {socialLinks.map(({ label, href, icon: Icon }) => (
+                <a
+                  key={label}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Aspire MediaTech on ${label}`}
+                  className="w-11 h-11 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 hover:text-white flex items-center justify-center transition-colors"
+                >
+                  <Icon className="w-5 h-5" />
+                </a>
+              ))}
             </div>
           </div>
 
