@@ -2,7 +2,10 @@ import React from 'react';
 import ReactDOM from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
 import App from './App.jsx';
+import { trackContactClicks } from './analytics';
 import './index.css';
+
+trackContactClicks();
 
 const root = document.getElementById('root');
 const app = (

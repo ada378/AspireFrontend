@@ -8,6 +8,20 @@
     <!--seo-start-->
     <title>Aspire MediaTech Solutions</title>
     <!--seo-end-->
+    <!-- Google Analytics: live site only, not localhost, previews or /admin -->
+    <script>
+      if (/(^|\.)aspiremediatechsolution\.in$/.test(location.hostname) && !location.pathname.startsWith('/admin')) {
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        window.gtag = gtag;
+        gtag('js', new Date());
+        gtag('config', 'G-H5Q2SYQBXE');
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=G-H5Q2SYQBXE';
+        document.head.appendChild(s);
+      }
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">

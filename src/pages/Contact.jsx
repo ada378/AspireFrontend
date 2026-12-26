@@ -6,6 +6,7 @@ import {
   MessageCircle, Building2, ShieldCheck, Download, Sparkles,
   ArrowUpRight, Navigation
 } from 'lucide-react';
+import { track } from '../analytics';
 import { getApiUrl } from '../config/api';
 
 export default function Contact() {
@@ -35,6 +36,7 @@ export default function Contact() {
 
       const data = await response.json();
       if (data.success) {
+        track('generate_lead', { form: 'contact' });
         setStatusMessage({
           type: 'success',
           text: data.message || 'Inquiry received successfully! Our Lucknow team will call you within 2 hours.'

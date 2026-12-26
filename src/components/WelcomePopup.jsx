@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { X, CheckCircle2, Phone } from 'lucide-react';
 import { companyInfo } from '../data/companyInfo';
+import { track } from '../analytics';
 import { getApiUrl } from '../config/api';
 
 export default function WelcomePopup() {
@@ -44,6 +45,7 @@ export default function WelcomePopup() {
 
       const resData = await response.json();
       if (resData.success) {
+        track('generate_lead', { form: 'popup' });
         setSubmitted(true);
         setStatusMessage('Thank you! Our Lucknow team will call you back shortly.');
         sessionStorage.setItem('aspire_popup_dismissed', 'true');
