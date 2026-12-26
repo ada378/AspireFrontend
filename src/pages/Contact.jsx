@@ -6,9 +6,10 @@ import {
   MessageCircle, Building2, ShieldCheck, Download, Sparkles,
   ArrowUpRight, Navigation
 } from 'lucide-react';
+import FormError from '../components/FormError';
 import PrivacyNote from '../components/PrivacyNote';
 import { track } from '../analytics';
-import { getApiUrl } from '../config/api';
+import { submitForm } from '../config/api';
 
 export default function Contact() {
   const [formData, setFormData] = useState({
@@ -28,42 +29,26 @@ export default function Contact() {
     setLoading(true);
     setStatusMessage(null);
 
-    try {
-      const response = await fetch(getApiUrl('/api/contact'), {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData)
-      });
+    const { ok, data } = await submitForm('/api/contact', formData);
+    setLoading(false);
 
-      const data = await response.json();
-      if (data.success) {
-        track('generate_lead', { form: 'contact' });
-        setStatusMessage({
-          type: 'success',
-          text: data.message || 'Inquiry received successfully! Our Lucknow team will call you within 2 hours.'
-        });
-        setFormData({
-          name: '',
-          email: '',
-          phone: '',
-          service: 'Website Development',
-          budget: 'Rs. 15,000 - Rs. 25,000',
-          message: ''
-        });
-      } else {
-        setStatusMessage({
-          type: 'error',
-          text: data.message || 'Something went wrong. Please call us directly.'
-        });
-      }
-    } catch (error) {
-      setStatusMessage({
-        type: 'success',
-        text: 'Thank you! Your inquiry has been logged. Our Lucknow team will connect with you shortly.'
-      });
-    } finally {
-      setLoading(false);
+    if (!ok) {
+      setStatusMessage({ type: 'error' });
+      return;
     }
+    track('generate_lead', { form: 'contact' });
+    setStatusMessage({
+      type: 'success',
+      text: data.message || 'Inquiry received successfully! Our Lucknow team will call you within 2 hours.'
+    });
+    setFormData({
+      name: '',
+      email: '',
+      phone: '',
+      service: 'Website Development',
+      budget: 'Rs. 15,000 - Rs. 25,000',
+      message: ''
+    });
   };
 
   return (
@@ -195,14 +180,8 @@ export default function Contact() {
                 </p>
               </div>
 
-              {statusMessage && (
-                <div
-                  className={`p-4 rounded-2xl text-xs font-semibold flex items-start gap-2 ${
-                    statusMessage.type === 'success'
-                      ? 'bg-emerald-50 text-emerald-800 border border-emerald-300'
-                      : 'bg-red-50 text-red-800 border border-red-300'
-                  }`}
-                >
+              {statusMessage?.type === 'success' && (
+                <div role="status" className="p-4 rounded-2xl text-xs font-semibold flex items-start gap-2 bg-emerald-50 text-emerald-800 border border-emerald-300">
                   <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" />
                   <span>{statusMessage.text}</span>
                 </div>
@@ -289,6 +268,12 @@ export default function Contact() {
                     className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 text-xs focus:bg-white focus:border-[#008cf0] focus:ring-2 focus:ring-blue-100 focus:outline-none"
                   />
                 </div>
+
+                {statusMessage?.type === 'error' && (
+                  <FormError
+                    details={[['Name', formData.name], ['Phone', formData.phone], ['Email', formData.email], ['Service', formData.service], ['Budget', formData.budget], ['Details', formData.message]]}
+                  />
+                )}
 
                 <button
                   type="submit"

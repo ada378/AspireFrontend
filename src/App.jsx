@@ -1,5 +1,6 @@
 import React, { Suspense, lazy, useEffect } from 'react';
 import { Routes, Route, useLocation } from 'react-router-dom';
+import { wakeBackend } from './config/api';
 import Seo from './components/Seo';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
@@ -40,6 +41,8 @@ function ScrollToTop() {
 
 export default function App() {
   const { pathname } = useLocation();
+
+  useEffect(wakeBackend, []);
 
   return (
     <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900 selection:bg-brand-blue selection:text-white">

@@ -4,9 +4,10 @@ import {
   Download, Search, CheckCircle2, Calculator, ArrowRight,
   Sparkles, X, Send, Crown, HelpCircle
 } from 'lucide-react';
+import FormError from '../components/FormError';
 import PrivacyNote from '../components/PrivacyNote';
 import { track } from '../analytics';
-import { getApiUrl } from '../config/api';
+import { submitForm } from '../config/api';
 
 export default function DigitalCatalogue() {
   const [searchTerm, setSearchTerm] = useState('');
@@ -16,6 +17,7 @@ export default function DigitalCatalogue() {
   const [quoteFormData, setQuoteFormData] = useState({ name: '', email: '', phone: '', notes: '' });
   const [quoteSubmitting, setQuoteSubmitting] = useState(false);
   const [quoteSuccessMsg, setQuoteSuccessMsg] = useState('');
+  const [quoteFailed, setQuoteFailed] = useState(false);
 
   const allCategories = catalogData.categories;
 
@@ -62,35 +64,25 @@ export default function DigitalCatalogue() {
     e.preventDefault();
     setQuoteSubmitting(true);
     setQuoteSuccessMsg('');
+    setQuoteFailed(false);
 
-    try {
-      const response = await fetch(getApiUrl('/api/quote/estimate'), {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name: quoteFormData.name,
-          email: quoteFormData.email,
-          phone: quoteFormData.phone,
-          projectDetails: quoteFormData.notes,
-          selectedServices: selectedForQuote.map(i => ({ title: i.title, price: i.price, category: i.categoryName }))
-        })
-      });
+    const { ok, data } = await submitForm('/api/quote/estimate', {
+      name: quoteFormData.name,
+      email: quoteFormData.email,
+      phone: quoteFormData.phone,
+      projectDetails: quoteFormData.notes,
+      selectedServices: selectedForQuote.map(i => ({ title: i.title, price: i.price, category: i.categoryName }))
+    });
+    setQuoteSubmitting(false);
 
-      const resData = await response.json();
-      if (resData.success) {
-        track('generate_lead', { form: 'quote' });
-        setQuoteSuccessMsg(`Estimate ID: ${resData.quoteId}. Our Lucknow consulting team will reach out with your proposal within 2 hours!`);
-        setSelectedForQuote([]);
-        setQuoteFormData({ name: '', email: '', phone: '', notes: '' });
-      } else {
-        setQuoteSuccessMsg(resData.message || 'Failed to submit quote request.');
-      }
-    } catch (err) {
-      setQuoteSuccessMsg('Quote request registered! Our Lucknow team will call you shortly.');
-      setSelectedForQuote([]);
-    } finally {
-      setQuoteSubmitting(false);
+    if (!ok) {
+      setQuoteFailed(true);
+      return;
     }
+    track('generate_lead', { form: 'quote' });
+    setQuoteSuccessMsg(`Estimate ID: ${data.quoteId}. Our Lucknow consulting team will reach out with your proposal within 2 hours!`);
+    setSelectedForQuote([]);
+    setQuoteFormData({ name: '', email: '', phone: '', notes: '' });
   };
 
   return (
@@ -501,6 +493,12 @@ export default function DigitalCatalogue() {
                   className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 text-xs focus:bg-white focus:border-[#008cf0] focus:ring-2 focus:ring-blue-100 focus:outline-none"
                 />
               </div>
+
+              {quoteFailed && (
+                <FormError
+                  details={[['Name', quoteFormData.name], ['Phone', quoteFormData.phone], ['Email', quoteFormData.email], ['Services', selectedForQuote.map(i => i.title).join(', ')], ['Notes', quoteFormData.notes]]}
+                />
+              )}
 
               {quoteSuccessMsg && (
                 <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-300 text-emerald-800 text-xs font-semibold">

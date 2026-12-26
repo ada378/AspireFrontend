@@ -15,5 +15,31 @@ export const getApiUrl = (endpoint = '') => {
   return `${API_BASE_URL.replace(/\/+$/, '')}${cleanEndpoint}`;
 };
 
+// The Render server sleeps when idle and takes 10+ seconds to wake.
+// Calling this when a page opens means it is ready by the time a form is sent.
+export const wakeBackend = () => {
+  fetch(getApiUrl('/api/health')).catch(() => {});
+};
+
+// Sends a form. `ok` is true only when the server confirmed it saved the entry.
+export const submitForm = async (endpoint, payload) => {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 40000);
+  try {
+    const response = await fetch(getApiUrl(endpoint), {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+      signal: controller.signal
+    });
+    const data = await response.json();
+    return { ok: response.ok && data.success === true, data };
+  } catch {
+    return { ok: false, data: {} };
+  } finally {
+    clearTimeout(timer);
+  }
+};
+
 export default API_BASE_URL;
 

@@ -1,9 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import { X, CheckCircle2, Phone } from 'lucide-react';
 import { companyInfo } from '../data/companyInfo';
+import FormError from './FormError';
 import PrivacyNote from './PrivacyNote';
 import { track } from '../analytics';
-import { getApiUrl } from '../config/api';
+import { submitForm } from '../config/api';
 
 export default function WelcomePopup() {
   const [isOpen, setIsOpen] = useState(false);
@@ -16,6 +17,7 @@ export default function WelcomePopup() {
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [statusMessage, setStatusMessage] = useState('');
+  const [failed, setFailed] = useState(false);
 
   useEffect(() => {
     const hasSeenPopup = sessionStorage.getItem('aspire_popup_dismissed');
@@ -35,37 +37,20 @@ export default function WelcomePopup() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setSubmitting(true);
-    setStatusMessage('');
+    setFailed(false);
 
-    try {
-      const response = await fetch(getApiUrl('/api/leads'), {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData)
-      });
+    const { ok } = await submitForm('/api/leads', formData);
+    setSubmitting(false);
 
-      const resData = await response.json();
-      if (resData.success) {
-        track('generate_lead', { form: 'popup' });
-        setSubmitted(true);
-        setStatusMessage('Thank you! Our Lucknow team will call you back shortly.');
-        sessionStorage.setItem('aspire_popup_dismissed', 'true');
-        setTimeout(() => {
-          setIsOpen(false);
-        }, 2200);
-      } else {
-        setStatusMessage(resData.message || 'Please try again or click Call Now.');
-      }
-    } catch (error) {
-      setSubmitted(true);
-      setStatusMessage('Thank you! Our Lucknow team will contact you soon.');
-      sessionStorage.setItem('aspire_popup_dismissed', 'true');
-      setTimeout(() => {
-        setIsOpen(false);
-      }, 2200);
-    } finally {
-      setSubmitting(false);
+    if (!ok) {
+      setFailed(true);
+      return;
     }
+    track('generate_lead', { form: 'popup' });
+    setSubmitted(true);
+    setStatusMessage('Our Lucknow team will call you back shortly.');
+    sessionStorage.setItem('aspire_popup_dismissed', 'true');
+    setTimeout(() => setIsOpen(false), 2200);
   };
 
   if (!isOpen) return null;
@@ -171,8 +156,8 @@ export default function WelcomePopup() {
               />
             </div>
 
-            {statusMessage && !submitted && (
-              <p className="text-xs text-red-600 font-medium">{statusMessage}</p>
+            {failed && (
+              <FormError details={[['Name', formData.name], ['Phone', formData.phone], ['Service', formData.service], ['Message', formData.message]]} />
             )}
 
             <button

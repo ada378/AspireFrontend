@@ -81,10 +81,10 @@ export default function HeroAutoCarousel() {
           <div className="lg:col-span-7 space-y-6 animate-fadeInUp">
             
             {/* Main Headline */}
-            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 tracking-tight leading-[1.12]">
-              Best Digital Marketing & <br />
+            <h1 className="text-3xl sm:text-5xl 2xl:text-6xl font-extrabold text-slate-900 tracking-tight leading-[1.12]">
+              Digital Marketing Agency{' '}<br />
               <span className="text-gradient-blue-green">
-                Software Development in Lucknow
+                & Software Company in Lucknow
               </span>
             </h1>
 
