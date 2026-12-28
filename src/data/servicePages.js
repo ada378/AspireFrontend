@@ -60,7 +60,7 @@ export const servicePages = [
       'We design and build Android and cross-platform mobile apps for businesses in Lucknow and across India, from a first Android app to multi-panel delivery and booking platforms.',
       'The price depends mostly on how many user roles the app has. An app used only by your customers costs less than one that also needs a delivery partner app and a restaurant or admin panel.'
     ],
-    items: [...items('app-development'), ...items('app-addons-bundles', (i) => i.type === 'Bundle')],
+    items: [...items('app-development'), ...items('app-addons-bundles', (i) => i.type === 'Bundle' || /UI\/UX/.test(i.title))],
     faqs: [
       {
         q: 'How much does app development cost in Lucknow?',
