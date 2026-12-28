@@ -139,11 +139,15 @@ export default function HeroAutoCarousel() {
               <div className="relative h-80 sm:h-96 md:h-[420px] w-full overflow-hidden">
                 <img
                   src={active.image}
+                  srcSet={[480, 750, 1000].map((w) => `${active.image.replace('w=1000', `w=${w}`)} ${w}w`).join(', ')}
+                  sizes="(min-width: 1024px) 42vw, 100vw"
                   alt={active.title}
                   width="1000"
                   height="667"
                   key={active.id}
                   onError={(e) => {
+                    e.currentTarget.onerror = null;
+                    e.currentTarget.removeAttribute('srcset');
                     e.currentTarget.src = 'https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?w=1000&auto=format&fit=crop&q=80';
                   }}
                   className="w-full h-full object-cover transition-all duration-700 ease-out transform scale-100 group-hover:scale-105"
@@ -210,18 +214,21 @@ export default function HeroAutoCarousel() {
 
             {/* Slide Navigation Dots + Review Button Close to Image */}
             <div className="flex items-center justify-between gap-2 mt-2 px-1">
-              <div className="flex items-center gap-1.5">
+              <div className="flex items-center gap-0.5">
                 {photoSlides.map((slide, idx) => (
                   <button
                     key={slide.id}
                     onClick={() => setCurrentSlide(idx)}
-                    className={`h-2 rounded-full transition-all duration-300 ${
-                      idx === currentSlide
-                        ? 'w-7 bg-[#008cf0]'
-                        : 'w-2 bg-slate-300 hover:bg-slate-400'
-                    }`}
+                    className="group/dot h-6 min-w-6 flex items-center justify-center"
                     aria-label={`Go to slide ${idx + 1}`}
-                  />
+                    aria-current={idx === currentSlide}
+                  >
+                    <span
+                      className={`h-2 rounded-full transition-all duration-300 ${
+                        idx === currentSlide ? 'w-7 bg-[#008cf0]' : 'w-2 bg-slate-300 group-hover/dot:bg-slate-400'
+                      }`}
+                    />
+                  </button>
                 ))}
               </div>
 

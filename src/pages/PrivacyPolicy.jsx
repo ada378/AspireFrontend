@@ -61,7 +61,7 @@ export default function PrivacyPolicy() {
 
         <Section title="Who else handles your information">
           <p>
-            We use other companies to run the website. Vercel hosts the website, Render runs our server, and form entries are stored in a MongoDB database. Google provides analytics, maps and fonts, and some images load from Unsplash. These companies may process information, such as your IP address, on servers outside India.
+            We use other companies to run the website. Vercel hosts the website, Render runs our server, and form entries are stored in a MongoDB database. Google provides analytics and maps, and some images load from Unsplash. These companies may process information, such as your IP address, on servers outside India.
           </p>
           <p>
             Links to WhatsApp, Instagram, Facebook, LinkedIn and Google open those services, which have their own privacy policies. We may also share information if the law requires it.

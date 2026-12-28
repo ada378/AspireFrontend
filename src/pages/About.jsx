@@ -80,7 +80,7 @@ export default function About() {
               <div className="relative rounded-2xl overflow-hidden border border-slate-200 bg-white p-8 space-y-8 shadow-card">
                 <div className="flex items-center gap-4 pb-6 border-b border-slate-100">
                   <div className="w-16 h-16 bg-white rounded-full shadow-md border border-slate-200 overflow-hidden shrink-0 flex items-center justify-center">
-                    <img src="/logo-192.png" width="192" height="192" alt="Aspire MediaTech Logo" className="w-full h-full object-cover scale-105" />
+                    <img src="/logo-192.webp" width="192" height="192" alt="Aspire MediaTech Logo" className="w-full h-full object-cover scale-105" />
                   </div>
                   <div>
                     <h3 className="text-xl font-bold text-slate-900">Aspire MediaTech Solutions</h3>

@@ -65,7 +65,11 @@ write('admin.html', '/admin', '');
 fs.writeFileSync(
   path.join(dist, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${indexablePaths
-    .map((p) => `  <url><loc>${SITE_URL}${p}</loc></url>`)
+    .map((p) => {
+      const post = getSeo(p).post;
+      const lastmod = post ? `<lastmod>${post.updated || post.date}</lastmod>` : '';
+      return `  <url><loc>${SITE_URL}${p}</loc>${lastmod}</url>`;
+    })
     .join('\n')}\n</urlset>\n`
 );
 fs.writeFileSync(

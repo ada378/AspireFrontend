@@ -32,7 +32,7 @@ export default function Navbar() {
           <Link to="/" className="flex items-center gap-3 sm:gap-4 shrink-0 group">
             <div className="w-12 h-12 sm:w-20 sm:h-20 lg:w-[80px] lg:h-[80px] rounded-full bg-white border border-slate-200 shadow-md group-hover:border-[#008cf0] group-hover:shadow-lg transition-all duration-300 flex items-center justify-center shrink-0 overflow-hidden">
               <img 
-                src="/logo-192.png" width="192" height="192" 
+                src="/logo-192.webp" width="192" height="192" 
                 alt="Aspire MediaTech Solutions Logo" 
                 className="w-full h-full object-cover scale-105 transform group-hover:scale-110 transition-transform duration-300"
               />
