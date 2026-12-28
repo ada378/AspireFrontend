@@ -5,6 +5,7 @@ import {
   Sparkles, X, Send, Crown, HelpCircle
 } from 'lucide-react';
 import FormError from '../components/FormError';
+import ServiceLinks from '../components/ServiceLinks';
 import PrivacyNote from '../components/PrivacyNote';
 import { track } from '../analytics';
 import { submitForm } from '../config/api';
@@ -252,9 +253,9 @@ export default function DigitalCatalogue() {
                     </div>
 
                     <div className="space-y-3">
-                      <h3 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
+                      <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
                         {plan.title}
-                      </h3>
+                      </h2>
                       <p className="text-xs italic text-emerald-700 font-semibold">
                         "{plan.tagline}"
                       </p>
@@ -267,7 +268,7 @@ export default function DigitalCatalogue() {
                     </div>
 
                     <div className="mt-6 pt-6 border-t border-slate-100 space-y-3">
-                      <h4 className="text-xs font-bold text-slate-800 uppercase tracking-wider">Included in this plan:</h4>
+                      <h3 className="text-xs font-bold text-slate-800 uppercase tracking-wider">Included in this plan:</h3>
                       <ul className="space-y-2 text-xs">
                         {plan.services.map((s, sI) => (
                           <li key={sI} className="flex items-start gap-2 text-slate-700">
@@ -338,9 +339,9 @@ export default function DigitalCatalogue() {
                       )}
                     </div>
 
-                    <h3 className="text-lg font-bold text-slate-900 leading-snug">
+                    <h2 className="text-lg font-bold text-slate-900 leading-snug">
                       {item.title}
-                    </h3>
+                    </h2>
 
                     <div className="text-xl font-extrabold text-emerald-700">
                       {item.price}
@@ -399,6 +400,8 @@ export default function DigitalCatalogue() {
           </div>
         )}
       </section>
+
+      <ServiceLinks heading="Read more about each service" />
 
       {/* Quote Estimation Modal */}
       {isQuoteModalOpen && (

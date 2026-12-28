@@ -9,6 +9,7 @@ export const servicePages = [
   {
     slug: 'website-development',
     navLabel: 'Website Development',
+    summary: 'Landing pages, business websites and web apps, from Rs. 8,000.',
     title: 'Website Development Cost in Lucknow | From ₹8,000',
     description:
       'Website development cost in Lucknow: landing page from ₹8,000, business website from ₹15,000, online store from ₹30,000. See what each price includes.',
@@ -52,6 +53,7 @@ export const servicePages = [
   {
     slug: 'mobile-app-development',
     navLabel: 'Mobile App Development',
+    summary: 'Android and cross-platform apps, from Rs. 20,000.',
     title: 'Mobile App Development in Lucknow | Android & iOS',
     description:
       'Android and iOS app development in Lucknow: e-commerce, food delivery, booking and enterprise apps. Prices from ₹20,000 with clear timelines.',
@@ -79,6 +81,7 @@ export const servicePages = [
   {
     slug: 'ecommerce-development',
     navLabel: 'E-Commerce Development',
+    summary: 'Shopify, WooCommerce and custom online stores, from Rs. 12,000.',
     title: 'Shopify Website Developer in Lucknow | From ₹15,000',
     description:
       'Shopify website developer in Lucknow. Store setup from ₹15,000 in 5-8 days with theme, products, payments and shipping. WooCommerce and custom stores too.',
@@ -123,6 +126,7 @@ export const servicePages = [
   {
     slug: 'seo-services',
     navLabel: 'SEO Services',
+    summary: 'Monthly SEO for your website and Google Business Profile, Rs. 10,000 per month.',
     title: 'SEO Services in Lucknow | ₹10,000 per Month | Aspire',
     description:
       'SEO services in Lucknow for ₹10,000 per month: keyword research, on-page and technical SEO, Google Business Profile and a monthly report.',
@@ -174,6 +178,7 @@ export const servicePages = [
   {
     slug: 'google-meta-ads',
     navLabel: 'Google & Meta Ads',
+    summary: 'Google, Facebook and Instagram ads managed monthly, from Rs. 5,000 per month.',
     title: 'Google Ads & Meta Ads Agency in Lucknow | Aspire',
     description:
       'Google Ads, Facebook and Instagram ads management in Lucknow. One-time setup from ₹3,000 and monthly management from ₹5,000 with reports.',
@@ -201,6 +206,7 @@ export const servicePages = [
   {
     slug: 'video-editing-graphic-design',
     navLabel: 'Video Editing & Graphic Design',
+    summary: 'Reels, ad films, logos and social posts. Reels from Rs. 800.',
     title: 'Video Editing Services in Lucknow | Reels from ₹800',
     description:
       'Video and reel editing services in Lucknow: Instagram reels from ₹800, YouTube videos from ₹2,000, 8 reels a month for ₹8,000. Graphic design too.',

@@ -177,7 +177,7 @@ export default function Services() {
 
           <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
             <div className="p-5 rounded-xl bg-white border border-slate-200 shadow-sm space-y-3">
-              <h4 className="text-sm font-bold text-brand-blue uppercase tracking-wider">Frontend</h4>
+              <h3 className="text-sm font-bold text-brand-blue uppercase tracking-wider">Frontend</h3>
               <ul className="text-xs text-slate-600 space-y-1.5 font-medium">
                 <li>• React.js & Next.js (App Router)</li>
                 <li>• TypeScript & Modern ESNext</li>
@@ -187,7 +187,7 @@ export default function Services() {
             </div>
 
             <div className="p-5 rounded-xl bg-white border border-slate-200 shadow-sm space-y-3">
-              <h4 className="text-sm font-bold text-emerald-700 uppercase tracking-wider">Backend & Cloud</h4>
+              <h3 className="text-sm font-bold text-emerald-700 uppercase tracking-wider">Backend & Cloud</h3>
               <ul className="text-xs text-slate-600 space-y-1.5 font-medium">
                 <li>• Node.js & Express.js REST/GraphQL</li>
                 <li>• Python (Django / FastAPI)</li>
@@ -197,7 +197,7 @@ export default function Services() {
             </div>
 
             <div className="p-5 rounded-xl bg-white border border-slate-200 shadow-sm space-y-3">
-              <h4 className="text-sm font-bold text-blue-700 uppercase tracking-wider">Mobile Apps</h4>
+              <h3 className="text-sm font-bold text-blue-700 uppercase tracking-wider">Mobile Apps</h3>
               <ul className="text-xs text-slate-600 space-y-1.5 font-medium">
                 <li>• React Native (Android & iOS)</li>
                 <li>• Flutter Cross-Platform</li>
@@ -207,7 +207,7 @@ export default function Services() {
             </div>
 
             <div className="p-5 rounded-xl bg-white border border-slate-200 shadow-sm space-y-3">
-              <h4 className="text-sm font-bold text-purple-700 uppercase tracking-wider">Growth & Marketing</h4>
+              <h3 className="text-sm font-bold text-purple-700 uppercase tracking-wider">Growth & Marketing</h3>
               <ul className="text-xs text-slate-600 space-y-1.5 font-medium">
                 <li>• Meta Ads (CAPI & Dynamic Catalog)</li>
                 <li>• Google Ads (Search & Shopping)</li>
@@ -222,9 +222,9 @@ export default function Services() {
       {/* Download Catalogue CTA */}
       <section className="w-full mx-auto px-4 sm:px-6 lg:px-10 text-center">
         <div className="p-10 rounded-2xl bg-white border-2 border-slate-200 space-y-4 shadow-card">
-          <h3 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
             Need the Complete Official Price Catalog?
-          </h3>
+          </h2>
           <p className="text-slate-600 text-sm max-w-xl mx-auto">
             Download our verified 21-page PDF service portfolio complete with deliverable matrices, timelines, and package comparisons.
           </p>

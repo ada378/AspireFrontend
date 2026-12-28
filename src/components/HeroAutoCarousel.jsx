@@ -181,9 +181,9 @@ export default function HeroAutoCarousel() {
                   <span className="text-[10px] font-extrabold tracking-wider text-[#008cf0] uppercase">
                     {active.category}
                   </span>
-                  <h3 className="text-base sm:text-lg font-black text-slate-900 leading-tight">
+                  <p className="font-display text-base sm:text-lg font-black text-slate-900 leading-tight">
                     {active.title}
-                  </h3>
+                  </p>
                   <p className="text-xs text-slate-600 leading-snug">
                     {active.desc}
                   </p>

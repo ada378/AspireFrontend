@@ -66,7 +66,7 @@ export default function Footer() {
 
           {/* Quick Pages */}
           <div className="space-y-3">
-            <h4 className="text-white font-bold text-sm uppercase tracking-wider">Quick Links</h4>
+            <p className="font-display text-white font-bold text-sm uppercase tracking-wider">Quick Links</p>
             <ul className="space-y-2 text-sm">
               <li><Link to="/" className="hover:text-[#008cf0] transition-colors">Home Page</Link></li>
               <li><Link to="/about" className="hover:text-[#008cf0] transition-colors">About Our Agency</Link></li>
@@ -80,7 +80,7 @@ export default function Footer() {
 
           {/* Digital Services */}
           <div className="space-y-3">
-            <h4 className="text-white font-bold text-sm uppercase tracking-wider">Capabilities</h4>
+            <p className="font-display text-white font-bold text-sm uppercase tracking-wider">Capabilities</p>
             <ul className="space-y-2 text-sm">
               <li><Link to="/services/website-development" className="hover:text-[#008cf0] transition-colors">Website & MERN Apps</Link></li>
               <li><Link to="/services/mobile-app-development" className="hover:text-[#008cf0] transition-colors">Android & iOS Apps</Link></li>
@@ -94,7 +94,7 @@ export default function Footer() {
 
           {/* Contact Details */}
           <div className="space-y-3">
-            <h4 className="text-white font-bold text-sm uppercase tracking-wider">Lucknow Office</h4>
+            <p className="font-display text-white font-bold text-sm uppercase tracking-wider">Lucknow Office</p>
             <div className="space-y-3 text-sm">
               <div className="flex items-start gap-2.5">
                 <MapPin className="w-4 h-4 text-emerald-400 shrink-0 mt-1" />
@@ -133,9 +133,9 @@ export default function Footer() {
                 <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-bold uppercase tracking-wider">
                   <MapPin className="w-3.5 h-3.5" /> Google My Business Verified Office
                 </div>
-                <h3 className="text-white font-extrabold text-lg sm:text-xl mt-2">
+                <h2 className="text-white font-extrabold text-lg sm:text-xl mt-2">
                   Visit Aspire MediaTech Solutions — Near Lulu Mall, Lucknow
-                </h3>
+                </h2>
                 <p className="text-xs sm:text-sm text-slate-300 mt-1 leading-relaxed">
                   1st Floor, 203 A, Felix Square, Sushant Golf City, Ansal API, Near Lulu Mall, Lucknow, Uttar Pradesh 226030
                 </p>

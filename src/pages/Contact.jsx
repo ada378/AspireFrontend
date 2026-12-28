@@ -81,7 +81,7 @@ export default function Contact() {
                   <img src="/logo-192.png" width="192" height="192" alt="Aspire MediaTech Logo" className="w-full h-full object-cover scale-105" />
                 </div>
                 <div>
-                  <h3 className="text-lg font-bold text-slate-900">Aspire MediaTech Solutions</h3>
+                  <h2 className="text-lg font-bold text-slate-900">Aspire MediaTech Solutions</h2>
                   <p className="text-xs text-emerald-700 font-bold uppercase tracking-wider">INNOVATE • OPTIMIZE • GROW</p>
                 </div>
               </div>
@@ -90,7 +90,7 @@ export default function Contact() {
                 <div className="flex items-start gap-3">
                   <MapPin className="w-5 h-5 text-emerald-600 shrink-0 mt-1" />
                   <div>
-                    <h4 className="font-bold text-slate-900">Corporate Headquarters (GMB Verified)</h4>
+                    <h3 className="font-bold text-slate-900">Corporate Headquarters (GMB Verified)</h3>
                     <p className="text-slate-600 text-xs mt-1 leading-relaxed">
                       {companyInfo.address}
                     </p>
@@ -103,7 +103,7 @@ export default function Contact() {
                 <div className="flex items-start gap-3">
                   <Phone className="w-5 h-5 text-[#008cf0] shrink-0 mt-1" />
                   <div>
-                    <h4 className="font-bold text-slate-900">Direct Phone Line</h4>
+                    <h3 className="font-bold text-slate-900">Direct Phone Line</h3>
                     <a href={`tel:${companyInfo.phoneClean}`} className="text-[#008cf0] hover:underline text-xs font-semibold block mt-1">
                       Call Now
                     </a>
@@ -113,7 +113,7 @@ export default function Contact() {
                 <div className="flex items-start gap-3">
                   <Mail className="w-5 h-5 text-purple-600 shrink-0 mt-1" />
                   <div>
-                    <h4 className="font-bold text-slate-900">Official Email</h4>
+                    <h3 className="font-bold text-slate-900">Official Email</h3>
                     <a href={`mailto:${companyInfo.email}`} className="text-slate-600 hover:text-slate-900 text-xs block mt-1">
                       {companyInfo.email}
                     </a>
@@ -123,7 +123,7 @@ export default function Contact() {
                 <div className="flex items-start gap-3">
                   <Globe className="w-5 h-5 text-blue-500 shrink-0 mt-1" />
                   <div>
-                    <h4 className="font-bold text-slate-900">Official Website</h4>
+                    <h3 className="font-bold text-slate-900">Official Website</h3>
                     <span className="text-slate-600 text-xs block mt-1">
                       {companyInfo.website}
                     </span>
@@ -133,7 +133,7 @@ export default function Contact() {
                 <div className="flex items-start gap-3">
                   <Clock className="w-5 h-5 text-amber-500 shrink-0 mt-1" />
                   <div>
-                    <h4 className="font-bold text-slate-900">Office Hours & Turnaround</h4>
+                    <h3 className="font-bold text-slate-900">Office Hours & Turnaround</h3>
                     <p className="text-slate-600 text-xs mt-1">
                       Monday - Saturday: 10:00 AM - 6:00 PM IST <br />
                       Response Guarantee: Within 2 Hours
@@ -172,9 +172,9 @@ export default function Contact() {
                 <span className="text-xs font-bold text-emerald-700 uppercase tracking-wider">
                   Fast Project Inquiry
                 </span>
-                <h3 className="text-2xl font-extrabold text-slate-900 mt-1">
+                <h2 className="text-2xl font-extrabold text-slate-900 mt-1">
                   Send Your Project Requirements
-                </h3>
+                </h2>
                 <p className="text-slate-500 text-xs mt-1">
                   Fill this quick brief and our technical architects will prepare a preliminary scope and estimate.
                 </p>

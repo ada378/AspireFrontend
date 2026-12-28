@@ -2,6 +2,7 @@ import React, { useState, useEffect, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { portfolioProjects as fallbackProjects } from '../data/portfolioData';
 import { ArrowRight, Sparkles, Search, Layers, RefreshCw } from 'lucide-react';
+import ServiceLinks from '../components/ServiceLinks';
 import { getApiUrl } from '../config/api';
 
 export default function Portfolio() {
@@ -150,9 +151,9 @@ export default function Portfolio() {
                     <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
                       {project.category}
                     </span>
-                    <h3 className="text-xl font-bold text-slate-900 group-hover:text-[#008cf0] transition-colors mt-1 leading-snug">
+                    <h2 className="text-xl font-bold text-slate-900 group-hover:text-[#008cf0] transition-colors mt-1 leading-snug">
                       {project.title}
-                    </h3>
+                    </h2>
                   </div>
 
                   <p className="text-xs text-slate-600 leading-relaxed line-clamp-3">
@@ -200,7 +201,7 @@ export default function Portfolio() {
         {filtered.length === 0 && (
           <div className="text-center py-16 p-8 rounded-3xl bg-white border border-slate-200 space-y-3">
             <Layers className="w-10 h-10 text-slate-300 mx-auto" />
-            <h4 className="text-lg font-bold text-slate-800">No projects found matching "{searchTerm}"</h4>
+            <h2 className="text-lg font-bold text-slate-800">No projects found matching "{searchTerm}"</h2>
             <p className="text-xs text-slate-500">Try searching for keywords like "Shopify", "Mobile", "Telemedicine", or reset filters.</p>
             <button
               onClick={() => { setSearchTerm(''); setFilter('all'); }}
@@ -212,12 +213,14 @@ export default function Portfolio() {
         )}
       </section>
 
+      <ServiceLinks heading="Services behind these projects" />
+
       {/* Custom Solution Callout */}
       <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center animate-fadeInUp">
         <div className="p-8 sm:p-12 rounded-3xl bg-gradient-to-r from-blue-50 via-white to-emerald-50 border border-blue-200/80 space-y-4 shadow-sm">
-          <h3 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
             Have a Unique Software or Marketing Challenge?
-          </h3>
+          </h2>
           <p className="text-slate-600 text-xs sm:text-sm max-w-xl mx-auto">
             From custom enterprise software with multi-tenant architecture to large-scale performance marketing setups, our engineers in Lucknow are ready.
           </p>

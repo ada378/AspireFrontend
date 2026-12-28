@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { companyInfo } from '../data/companyInfo';
 import MotionReveal from '../components/MotionReveal';
+import ServiceLinks from '../components/ServiceLinks';
 import {
   Building, MapPin, Award, Users, CheckCircle2, ArrowRight,
   Target, Eye, Zap, Shield, Laptop, TrendingUp, Phone, Mail, Download
@@ -48,7 +49,7 @@ export default function About() {
                 <div className="flex items-start gap-3">
                   <MapPin className="w-5 h-5 text-brand-blue shrink-0 mt-0.5" />
                   <div>
-                    <h4 className="text-sm font-bold text-slate-900">Headquarters: Lucknow, Uttar Pradesh</h4>
+                    <h3 className="text-sm font-bold text-slate-900">Headquarters: Lucknow, Uttar Pradesh</h3>
                     <p className="text-xs text-slate-600 mt-0.5">
                       1st Floor, 203 A, Felix Square, Sushant Golf City, Ansal API, Near Lulu Mall, Lucknow, Uttar Pradesh 226030
                     </p>
@@ -216,12 +217,14 @@ export default function About() {
         </div>
       </section>
 
+      <ServiceLinks heading="What we do" />
+
       {/* Connect with Leadership */}
       <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6">
         <div className="p-8 sm:p-12 rounded-2xl bg-gradient-to-r from-blue-600 to-emerald-700 text-white space-y-6 shadow-brand">
-          <h3 className="text-2xl sm:text-3xl font-extrabold">
+          <h2 className="text-white text-2xl sm:text-3xl font-extrabold">
             Looking for a Trusted Tech & Marketing Partner?
-          </h3>
+          </h2>
           <p className="text-blue-50 text-sm sm:text-base max-w-2xl mx-auto">
             Schedule a direct consultation with our technical leads and campaign managers at our Lucknow office or via video conference.
           </p>

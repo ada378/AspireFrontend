@@ -4,6 +4,7 @@ import HeroAutoCarousel from '../components/HeroAutoCarousel';
 import MotionReveal from '../components/MotionReveal';
 import { companyInfo } from '../data/companyInfo';
 import { portfolioProjects } from '../data/portfolioData';
+import { blogPosts } from '../data/blogPosts';
 import catalogData from '../data/catalogData.json';
 import {
   Code, Smartphone, ShoppingCart, Video, Palette, TrendingUp,
@@ -122,9 +123,9 @@ export default function Home() {
                     5.0 / 5.0 Rating on Google
                   </span>
                 </div>
-                <h3 className="text-base sm:text-lg font-black text-slate-900 leading-snug">
+                <h2 className="text-base sm:text-lg font-black text-slate-900 leading-snug">
                   Loved Working With Us? Leave a Review on Google!
-                </h3>
+                </h2>
                 <p className="text-xs text-slate-600 max-w-xl">
                   Your feedback helps us continuously innovate and supports growing businesses across Lucknow in choosing the right digital partner.
                 </p>
@@ -395,9 +396,9 @@ export default function Home() {
                 <span className="text-2xl font-black text-brand-blue">
                   {item.step}
                 </span>
-                <h4 className="text-sm font-bold text-slate-900">
+                <h3 className="text-sm font-bold text-slate-900">
                   {item.title}
-                </h4>
+                </h3>
                 <p className="text-xs text-slate-600 leading-relaxed">
                   {item.desc}
                 </p>
@@ -483,6 +484,24 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Latest guides */}
+      <section className="w-full mx-auto px-4 sm:px-6 lg:px-10 space-y-6">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900">Guides for business owners</h2>
+          <Link to="/blog" className="text-sm font-bold text-blue-700 underline underline-offset-4">All guides</Link>
+        </div>
+        <div className="divide-y divide-slate-200 border-y border-slate-200">
+          {blogPosts.slice(0, 3).map((p) => (
+            <article key={p.slug} className="py-6 space-y-2 max-w-4xl">
+              <h3 className="text-xl font-bold text-slate-900">
+                <Link to={`/blog/${p.slug}`} className="hover:text-blue-700">{p.title}</Link>
+              </h3>
+              <p className="text-slate-600 leading-relaxed">{p.description}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
       {/* Lucknow Office CTA Section */}
       <MotionReveal direction="zoom" delay={60}>
         <section className="w-full mx-auto px-4 sm:px-6 lg:px-10">
@@ -491,7 +510,7 @@ export default function Home() {
               <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 border border-white/20 text-white text-xs font-bold uppercase tracking-wider backdrop-blur-sm">
                 <Building2 className="w-3.5 h-3.5 text-emerald-300" /> Felix Square, Near Lulu Mall, Lucknow
               </span>
-              <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
+              <h2 className="text-white text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
                 Digital Marketing Agency Near Lulu Mall, Sushant Golf City
               </h2>
               <p className="text-blue-50 text-base sm:text-lg leading-relaxed">
