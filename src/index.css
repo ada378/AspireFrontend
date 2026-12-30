@@ -223,3 +223,15 @@ main .text-brand-blue,
 main .text-\[\#008cf0\] {
   color: #006cd4;
 }
+
+/* New Year lights (components/NewYear.jsx) */
+.ny-bulb {
+  animation: ny-twinkle 1.8s ease-in-out infinite;
+}
+@keyframes ny-twinkle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ny-bulb { animation: none; }
+}

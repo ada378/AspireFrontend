@@ -1,6 +1,7 @@
-import React, { Suspense, lazy, useEffect } from 'react';
+import React, { Suspense, lazy, useEffect, useState } from 'react';
 import { Routes, Route, useLocation } from 'react-router-dom';
 import { wakeBackend } from './config/api';
+import { isNewYearSeason } from './data/newYear';
 import Seo from './components/Seo';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
@@ -23,6 +24,8 @@ import NotFound from './pages/NotFound';
 
 // Visitors never need the admin code, so it loads only on /admin
 const Admin = lazy(() => import('./pages/Admin'));
+// Downloaded only in New Year week (dates in data/newYear.js)
+const NewYear = lazy(() => import('./components/NewYear'));
 
 // Scroll to top on every route navigation
 function ScrollToTop() {
@@ -42,7 +45,10 @@ function ScrollToTop() {
 export default function App() {
   const { pathname } = useLocation();
 
+  const [festive, setFestive] = useState(false);
+
   useEffect(wakeBackend, []);
+  useEffect(() => setFestive(isNewYearSeason()), []);
 
   return (
     <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900 selection:bg-brand-blue selection:text-white">
@@ -70,6 +76,7 @@ export default function App() {
       <Footer />
       <FloatingWhatsApp />
       <WelcomePopup />
+      {festive && pathname !== '/admin' && <Suspense fallback={null}><NewYear /></Suspense>}
     </div>
   );
 }

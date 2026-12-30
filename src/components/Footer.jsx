@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { MapPin, Phone, Mail, Globe, ArrowUpRight, Download, ShieldCheck, Navigation, Instagram, Facebook, Linkedin } from 'lucide-react';
 import { companyInfo } from '../data/companyInfo';
@@ -10,6 +10,10 @@ const socialLinks = [
 ];
 
 export default function Footer() {
+  // First render must match the prebuilt HTML, so the current year is filled in afterwards
+  const [year, setYear] = useState(2026);
+  useEffect(() => setYear(new Date().getFullYear()), []);
+
   return (
     <footer className="bg-slate-900 border-t border-slate-800 text-slate-400 pt-16 pb-12">
       <div className="w-full mx-auto px-4 sm:px-6 lg:px-10">
@@ -194,7 +198,7 @@ export default function Footer() {
 
         {/* Bottom bar */}
         <div className="pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-slate-500">
-          <p>© {new Date().getFullYear()} Aspire MediaTech Solutions. All rights reserved. <Link to="/privacy-policy" className="text-slate-300 underline hover:text-white">Privacy Policy</Link></p>
+          <p>© {year} Aspire MediaTech Solutions. All rights reserved. <Link to="/privacy-policy" className="text-slate-300 underline hover:text-white">Privacy Policy</Link></p>
           <div className="flex items-center gap-6">
             <span className="text-slate-400">Felix Square, Near Lulu Mall, Lucknow, UP</span>
             <span>•</span>
