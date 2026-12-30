@@ -232,6 +232,22 @@ main .text-\[\#008cf0\] {
   0%, 100% { opacity: 1; }
   50% { opacity: 0.35; }
 }
+.ny-ring {
+  background: conic-gradient(#f5a300, #ffe9a8, #f5a300, #ffc83d, #fff3cf, #f5a300);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3px));
+  animation: ny-spin 5s linear infinite;
+}
+@keyframes ny-spin { to { transform: rotate(360deg); } }
+.ny-hat {
+  transform: rotate(-24deg);
+  transform-origin: 50% 90%;
+  animation: ny-hat 3.2s ease-in-out infinite;
+}
+@keyframes ny-hat {
+  0%, 100% { transform: rotate(-24deg); }
+  50% { transform: rotate(-18deg); }
+}
 @media (prefers-reduced-motion: reduce) {
-  .ny-bulb { animation: none; }
+  .ny-bulb, .ny-ring, .ny-hat { animation: none; }
 }

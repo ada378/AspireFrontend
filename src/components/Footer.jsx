@@ -24,8 +24,11 @@ export default function Footer() {
           {/* Brand Info */}
           <div className="lg:col-span-2 space-y-4">
             <Link to="/" className="flex items-center gap-3">
-              <div className="w-14 h-14 rounded-full bg-white border border-slate-700 shadow-md flex items-center justify-center shrink-0 overflow-hidden">
-                <img src="/logo-192.webp" width="192" height="192" alt="Aspire MediaTech Logo" className="w-full h-full object-cover scale-105" />
+              <div className="relative shrink-0">
+                <div className="w-14 h-14 rounded-full bg-white border border-slate-700 shadow-md flex items-center justify-center shrink-0 overflow-hidden">
+                  <img src="/logo-192.webp" width="192" height="192" alt="Aspire MediaTech Logo" className="w-full h-full object-cover scale-105" />
+                </div>
+                <span className="logo-festive absolute inset-0 pointer-events-none" aria-hidden="true" />
               </div>
               <div>
                 <span className="font-extrabold text-xl tracking-tight text-white">

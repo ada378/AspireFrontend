@@ -1,4 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
+import { useLocation } from 'react-router-dom';
 import { PartyPopper, X } from 'lucide-react';
 import { NEW_YEAR, msToNewYear } from '../data/newYear';
 import { startShow } from './fireworks';
@@ -7,6 +9,22 @@ const BULBS = ['#ffc83d', '#008cf0', '#10b981', '#ff5a5f'];
 const SEEN_KEY = 'aspire_newyear_seen';
 
 const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Party hat and golden ring over every logo; the logo file itself is untouched
+function LogoParty() {
+  return (
+    <>
+      <span className="ny-ring absolute -inset-[3px] rounded-full" />
+      <svg className="ny-hat absolute w-[52%] left-[-9%] top-[-29%] sm:w-[44%] sm:left-[-4%] sm:top-[-16%]" viewBox="0 0 48 52" fill="none">
+        <path d="M24 7 L43 44 Q24 52 5 44 Z" fill="#008cf0" />
+        <path d="M18.4 18 L31 20.8 L34.2 27 L14.6 25.4 Z" fill="#ffc83d" />
+        <path d="M10.8 32.7 L38.2 34.8 L41.6 41.3 L7.4 39.4 Z" fill="#10b981" />
+        <path d="M5 44 Q24 52 43 44" stroke="#ffffff" strokeWidth="4" strokeLinecap="round" />
+        <circle cx="24" cy="7" r="6" fill="#ff5a5f" />
+      </svg>
+    </>
+  );
+}
 
 function Countdown({ ms }) {
   const s = Math.ceil(ms / 1000);
@@ -33,6 +51,11 @@ export default function NewYear() {
   const stopRef = useRef(null);
   const [showCard, setShowCard] = useState(false);
   const [left, setLeft] = useState(msToNewYear);
+  const [logos, setLogos] = useState([]);
+  const { pathname } = useLocation();
+
+  // Each page has its own logos, so look again after every page change
+  useEffect(() => setLogos([...document.querySelectorAll('.logo-festive')]), [pathname]);
 
   const celebrate = useCallback((night) => {
     if (reducedMotion() || !canvasRef.current) return;
@@ -82,6 +105,8 @@ export default function NewYear() {
 
   return (
     <>
+      {logos.map((logo, i) => createPortal(<LogoParty />, logo, `logo-${pathname}-${i}`))}
+
       {/* String of lights hanging from the header */}
       <div className="ny-lights fixed inset-x-0 top-24 sm:top-28 z-40 h-8 overflow-hidden pointer-events-none" aria-hidden="true">
         <div className="flex">

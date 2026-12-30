@@ -77,8 +77,11 @@ export default function Contact() {
           <div className="lg:col-span-5 space-y-6">
             <div className="rounded-3xl bg-white border border-slate-200 p-8 space-y-6 shadow-sm">
               <div className="flex items-center gap-3 pb-6 border-b border-slate-100">
-                <div className="w-14 h-14 rounded-full border border-slate-200 shadow-sm overflow-hidden flex items-center justify-center bg-white shrink-0">
-                  <img src="/logo-192.webp" width="192" height="192" alt="Aspire MediaTech Logo" className="w-full h-full object-cover scale-105" />
+                <div className="relative shrink-0">
+                  <div className="w-14 h-14 rounded-full border border-slate-200 shadow-sm overflow-hidden flex items-center justify-center bg-white shrink-0">
+                    <img src="/logo-192.webp" width="192" height="192" alt="Aspire MediaTech Logo" className="w-full h-full object-cover scale-105" />
+                  </div>
+                  <span className="logo-festive absolute inset-0 pointer-events-none" aria-hidden="true" />
                 </div>
                 <div>
                   <h2 className="text-lg font-bold text-slate-900">Aspire MediaTech Solutions</h2>
