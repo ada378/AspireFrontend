@@ -9,7 +9,7 @@ import catalogData from '../data/catalogData.json';
 import {
   Code, Smartphone, ShoppingCart, Video, Palette, TrendingUp,
   CheckCircle2, ArrowRight, ShieldCheck, Zap, Download,
-  Layers, ChevronRight, Sparkles, Building2, PhoneCall, Building, Star
+  Layers, ChevronRight, Sparkles, Building2, PhoneCall, Building, Star, Search
 } from 'lucide-react';
 
 export default function Home() {
@@ -61,6 +61,15 @@ export default function Home() {
       price: 'Starting ₹2,000',
       desc: 'Distinctive logo design, complete brand identity guidelines, social media assets & Figma systems.',
       tag: 'Brand Kits'
+    },
+    {
+      icon: Search,
+      slug: 'seo-services',
+      title: 'SEO Services in Lucknow',
+      price: '₹10,000/month',
+      desc: 'Keyword research, on-page and technical SEO, and Google Business Profile work, so nearby customers find you on Google Search and Maps. You get a report every month.',
+      tag: 'Google Search & Maps',
+      wide: true
     }
   ];
 
@@ -173,7 +182,7 @@ export default function Home() {
           {serviceCards.map((srv, idx) => {
             const Icon = srv.icon;
             return (
-              <MotionReveal key={idx} direction="up" delay={idx * 70}>
+              <MotionReveal key={idx} direction="up" delay={idx * 70} className={srv.wide ? 'md:col-span-2 lg:col-span-3' : ''}>
                 <div
                   className="group relative h-full rounded-2xl bg-white border border-slate-200 hover:border-brand-blue p-7 transition-all duration-300 hover:-translate-y-1.5 shadow-card hover:shadow-card-hover"
                 >
@@ -264,7 +273,7 @@ export default function Home() {
                       {plan.audience}
                     </span>
                     {plan.isPopular && (
-                      <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-emerald-600 text-white text-xs font-black uppercase tracking-wider shadow-sm">
+                      <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-emerald-700 text-white text-xs font-black uppercase tracking-wider shadow-sm">
                         ★ Most Selected Growth Program
                       </span>
                     )}
@@ -325,8 +334,8 @@ export default function Home() {
                   <Link
                     to="/contact"
                     className={`w-full py-4 rounded-xl font-bold text-sm flex items-center justify-center gap-2 transition-all ${plan.isPopular
-                      ? 'bg-emerald-600 hover:bg-emerald-700 text-white shadow-green'
-                      : 'bg-brand-blue hover:bg-blue-600 text-white shadow-brand'
+                      ? 'bg-emerald-700 hover:bg-emerald-800 text-white shadow-green'
+                      : 'bg-[#0071c7] hover:bg-blue-600 text-white shadow-brand'
                       }`}
                   >
                     <span>Get Started With {plan.title}</span>

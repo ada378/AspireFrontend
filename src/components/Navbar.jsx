@@ -46,7 +46,7 @@ export default function Navbar() {
               <span className="font-black text-base min-[400px]:text-xl sm:text-2xl lg:text-[26px] tracking-tight text-slate-900 whitespace-nowrap group-hover:text-[#008cf0] transition-colors">
                 ASPIRE <span className="text-[#008cf0]">MEDIATECH</span>
               </span>
-              <span className="text-[8px] min-[400px]:text-[10px] sm:text-[11px] font-bold tracking-[0.12em] sm:tracking-[0.18em] text-emerald-600 uppercase whitespace-nowrap mt-1">
+              <span className="text-[8px] min-[400px]:text-[10px] sm:text-[11px] font-bold tracking-[0.12em] sm:tracking-[0.18em] text-emerald-700 uppercase whitespace-nowrap mt-1">
                 INNOVATE • OPTIMIZE • GROW
               </span>
             </div>
@@ -62,7 +62,7 @@ export default function Navbar() {
                   to={link.path}
                   className={`inline-flex items-center gap-1.5 px-2.5 2xl:px-3 py-2 text-sm font-semibold rounded-xl whitespace-nowrap transition-all ${
                     active
-                      ? 'text-[#008cf0] bg-blue-50/90 font-bold border border-blue-200/80 shadow-2xs'
+                      ? 'text-[#0071c7] bg-blue-50/90 font-bold border border-blue-200/80 shadow-2xs'
                       : link.isAdminBadge
                         ? 'text-purple-700 bg-purple-50/80 hover:bg-purple-100 hover:text-purple-900 border border-purple-200/80'
                         : 'text-slate-700 hover:text-[#008cf0] hover:bg-slate-50'
@@ -168,7 +168,7 @@ export default function Navbar() {
             <Link
               to="/contact"
               onClick={() => setMobileMenuOpen(false)}
-              className="flex items-center justify-center gap-2 w-full py-3 rounded-xl bg-[#008cf0] text-white font-bold text-xs uppercase tracking-wider shadow-sm"
+              className="flex items-center justify-center gap-2 w-full py-3 rounded-xl bg-[#0071c7] text-white font-bold text-xs uppercase tracking-wider shadow-sm"
             >
               <span>Request Free Consultation</span>
               <ArrowRight className="w-3.5 h-3.5 text-emerald-200" />

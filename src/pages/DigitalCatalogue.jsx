@@ -97,9 +97,9 @@ export default function DigitalCatalogue() {
           </div>
 
           <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 tracking-tight">
-            Transparent Pricing & <br />
+            Website, App & Marketing{' '}<br />
             <span className="text-[#008cf0]">
-              Production Service Portfolio
+              Prices in Lucknow
             </span>
           </h1>
 
@@ -111,7 +111,7 @@ export default function DigitalCatalogue() {
             <a
               href="/catalog.pdf"
               download="ASPIRE_mediatech_solutions_Catalog.pdf"
-              className="px-6 py-3.5 rounded-xl bg-[#008cf0] hover:bg-blue-600 text-white font-bold text-sm shadow-md transition-all flex items-center gap-2"
+              className="px-6 py-3.5 rounded-xl bg-[#0071c7] hover:bg-blue-600 text-white font-bold text-sm shadow-md transition-all flex items-center gap-2"
             >
               <Download className="w-4 h-4 text-emerald-300" />
               <span>Download Original 21-Page Catalog (PDF)</span>
@@ -120,7 +120,7 @@ export default function DigitalCatalogue() {
             {selectedForQuote.length > 0 && (
               <button
                 onClick={() => setIsQuoteModalOpen(true)}
-                className="px-6 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md transition-all flex items-center gap-2"
+                className="px-6 py-3.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm shadow-md transition-all flex items-center gap-2"
               >
                 <Calculator className="w-4 h-4" />
                 <span>Estimate My Project ({selectedForQuote.length} selected)</span>
@@ -134,7 +134,7 @@ export default function DigitalCatalogue() {
       {selectedForQuote.length > 0 && (
         <aside aria-label="Interactive Quote Estimation Bar" className="fixed bottom-6 left-1/2 -translate-x-1/2 z-40 w-11/12 max-w-3xl rounded-2xl bg-white border-2 border-emerald-500 shadow-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-bold text-sm">
+            <div className="w-10 h-10 rounded-xl bg-emerald-700 text-white flex items-center justify-center font-bold text-sm">
               {selectedForQuote.length}
             </div>
             <div>
@@ -153,7 +153,7 @@ export default function DigitalCatalogue() {
             </button>
             <button
               onClick={() => setIsQuoteModalOpen(true)}
-              className="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-md flex items-center gap-2"
+              className="px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs shadow-md flex items-center gap-2"
             >
               <span>Get Formal Proposal</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -199,7 +199,7 @@ export default function DigitalCatalogue() {
           <button
             onClick={() => setSelectedCategory('all')}
             className={`px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all ${selectedCategory === 'all'
-                ? 'bg-[#008cf0] text-white shadow-md'
+                ? 'bg-[#0071c7] text-white shadow-md'
                 : 'bg-white text-slate-600 hover:text-slate-900 hover:bg-slate-100 border border-slate-200'
               }`}
           >
@@ -211,7 +211,7 @@ export default function DigitalCatalogue() {
               key={cat.id}
               onClick={() => setSelectedCategory(cat.id)}
               className={`px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all ${selectedCategory === cat.id
-                  ? 'bg-[#008cf0] text-white shadow-md'
+                  ? 'bg-[#0071c7] text-white shadow-md'
                   : 'bg-white text-slate-600 hover:text-slate-900 hover:bg-slate-100 border border-slate-200'
                 }`}
             >
@@ -246,7 +246,7 @@ export default function DigitalCatalogue() {
                         {plan.audience}
                       </span>
                       {plan.isPopular && (
-                        <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-emerald-600 text-white font-bold text-xs uppercase tracking-wider shadow-sm">
+                        <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-emerald-700 text-white font-bold text-xs uppercase tracking-wider shadow-sm">
                           ★ Most Selected Growth Program
                         </span>
                       )}
@@ -299,7 +299,7 @@ export default function DigitalCatalogue() {
                       onClick={() => toggleQuoteItem({ title: plan.title, price: plan.price, categoryName: 'Mega Plans' })}
                       className={`w-full py-3.5 rounded-xl font-bold text-xs transition-all flex items-center justify-center gap-2 ${isItemSelected(plan.title)
                           ? 'bg-red-50 text-red-600 border border-red-200 hover:bg-red-100'
-                          : 'bg-emerald-600 hover:bg-emerald-700 text-white shadow-md'
+                          : 'bg-emerald-700 hover:bg-emerald-800 text-white shadow-md'
                         }`}
                     >
                       {isItemSelected(plan.title) ? '✕ Remove From Estimate' : '+ Add Plan to Quote Estimate'}
@@ -512,7 +512,7 @@ export default function DigitalCatalogue() {
               <button
                 type="submit"
                 disabled={quoteSubmitting}
-                className="w-full py-3.5 rounded-xl bg-[#008cf0] hover:bg-blue-600 text-white font-bold text-xs uppercase tracking-wider shadow-md flex items-center justify-center gap-2 transition-all"
+                className="w-full py-3.5 rounded-xl bg-[#0071c7] hover:bg-blue-600 text-white font-bold text-xs uppercase tracking-wider shadow-md flex items-center justify-center gap-2 transition-all"
               >
                 {quoteSubmitting ? (
                   <span>Generating Proposal...</span>

@@ -200,7 +200,7 @@ export default function Footer() {
         </div>
 
         {/* Bottom bar */}
-        <div className="pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+        <div className="pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-slate-400">
           <p>© {year} Aspire MediaTech Solutions. All rights reserved. <Link to="/privacy-policy" className="text-slate-300 underline hover:text-white">Privacy Policy</Link></p>
           <div className="flex items-center gap-6">
             <span className="text-slate-400">Felix Square, Near Lulu Mall, Lucknow, UP</span>

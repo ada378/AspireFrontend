@@ -69,9 +69,9 @@ export default function Portfolio() {
           <Sparkles className="w-3.5 h-3.5 text-emerald-500 animate-pulse" /> Dynamic Client Case Studies
         </div>
         <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 tracking-tight leading-[1.15]">
-          Real Solutions. <br />
+          Website & App Projects{' '}<br />
           <span className="text-[#008cf0]">
-            Measurable Revenue & Scale
+            by Aspire MediaTech, Lucknow
           </span>
         </h1>
         <p className="text-slate-600 text-base sm:text-lg max-w-3xl mx-auto leading-relaxed">
@@ -91,7 +91,7 @@ export default function Portfolio() {
                 onClick={() => setFilter(c.id)}
                 className={`px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all duration-200 ${
                   filter === c.id
-                    ? 'bg-[#008cf0] text-white shadow-md border border-[#008cf0]'
+                    ? 'bg-[#0071c7] text-white shadow-md border border-[#008cf0]'
                     : 'bg-white text-slate-600 hover:text-slate-900 hover:bg-slate-100 border border-slate-200 shadow-2xs'
                 }`}
               >
@@ -128,6 +128,8 @@ export default function Portfolio() {
                 <div className="relative h-56 overflow-hidden bg-slate-100">
                   <img
                     loading="lazy"
+                    width="800"
+                    height="533"
                     src={project.image}
                     alt={project.title}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
@@ -140,7 +142,7 @@ export default function Portfolio() {
                   </div>
 
                   <div className="absolute top-3 right-3">
-                    <span className="px-2.5 py-1 rounded-md bg-emerald-600 text-white text-[11px] font-bold shadow-xs">
+                    <span className="px-2.5 py-1 rounded-md bg-emerald-700 text-white text-[11px] font-bold shadow-xs">
                       {project.priceTier}
                     </span>
                   </div>
@@ -148,7 +150,7 @@ export default function Portfolio() {
 
                 <div className="p-6 space-y-4">
                   <div>
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
                       {project.category}
                     </span>
                     <h2 className="text-xl font-bold text-slate-900 group-hover:text-[#008cf0] transition-colors mt-1 leading-snug">
@@ -227,7 +229,7 @@ export default function Portfolio() {
           <div className="pt-2">
             <Link
               to="/contact"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#008cf0] hover:bg-blue-600 text-white font-bold text-xs uppercase tracking-wider shadow-md hover:shadow-lg transition-all transform hover:-translate-y-0.5"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#0071c7] hover:bg-blue-600 text-white font-bold text-xs uppercase tracking-wider shadow-md hover:shadow-lg transition-all transform hover:-translate-y-0.5"
             >
               <span>Schedule Strategy Consultation</span>
               <ArrowRight className="w-4 h-4 text-emerald-300" />

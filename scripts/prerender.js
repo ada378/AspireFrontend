@@ -11,7 +11,12 @@ const { render, getSeo, getJsonLd, indexablePaths, SITE_URL } = await import(
   pathToFileURL(path.join(ssrDir, 'entry-server.js')).href
 );
 
-const template = fs.readFileSync(path.join(dist, 'index.html'), 'utf8');
+// The stylesheet goes inside each page so the first view does not wait for another file
+const template = fs
+  .readFileSync(path.join(dist, 'index.html'), 'utf8')
+  .replace(/<link rel="stylesheet"[^>]*href="(\/assets\/[^"]+\.css)"[^>]*>/, (_, href) =>
+    `<style>${fs.readFileSync(path.join(dist, href), 'utf8')}</style>`);
+if (!template.includes('<style>@')  && !template.includes('<style>*')) console.warn('Stylesheet was not inlined');
 const HEAD = /<!--seo-start-->[\s\S]*<!--seo-end-->/;
 const ROOT = '<div id="root"></div>';
 if (!HEAD.test(template) || !template.includes(ROOT)) {

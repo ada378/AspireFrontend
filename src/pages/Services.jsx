@@ -67,7 +67,7 @@ export default function Services() {
                 onClick={() => setActiveTab(cat.id)}
                 className={`flex items-center gap-2 px-4 py-3 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all duration-200 ${
                   isSelected
-                    ? 'bg-brand-blue text-white shadow-brand border border-brand-blue'
+                    ? 'bg-[#0071c7] text-white shadow-brand border border-brand-blue'
                     : 'bg-white text-slate-700 hover:text-brand-blue hover:bg-slate-50 border border-slate-200'
                 }`}
               >
@@ -164,7 +164,7 @@ export default function Services() {
       <section className="w-full mx-auto px-4 sm:px-6 lg:px-10">
         <div className="rounded-2xl bg-slate-50 border border-slate-200 p-8 sm:p-12 space-y-8">
           <div className="text-center max-w-2xl mx-auto space-y-2">
-            <span className="text-xs font-bold text-brand-green uppercase tracking-wider">
+            <span className="text-xs font-bold text-emerald-700 uppercase tracking-wider">
               Engineered for Speed & Scale
             </span>
             <h2 className="text-3xl font-extrabold text-slate-900">

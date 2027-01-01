@@ -10,7 +10,7 @@ export default function NotFound() {
         This page does not exist or has moved. Try one of these instead.
       </p>
       <div className="flex flex-wrap items-center justify-center gap-3">
-        <Link to="/" className="px-5 py-3 rounded-xl bg-brand-blue text-white font-bold text-sm">Home</Link>
+        <Link to="/" className="px-5 py-3 rounded-xl bg-[#0071c7] text-white font-bold text-sm">Home</Link>
         {servicePages.map((s) => (
           <Link
             key={s.slug}

@@ -1,4 +1,4 @@
-import React, { Suspense, lazy, useEffect, useState } from 'react';
+import React, { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { Routes, Route, useLocation } from 'react-router-dom';
 import { wakeBackend } from './config/api';
 import { isNewYearSeason } from './data/newYear';
@@ -27,6 +27,16 @@ const Admin = lazy(() => import('./pages/Admin'));
 // Downloaded only in New Year week (dates in data/newYear.js)
 const NewYear = lazy(() => import('./components/NewYear'));
 
+// Runs `task` once the page has finished loading
+function afterLoad(task) {
+  if (document.readyState === 'complete') {
+    task();
+    return undefined;
+  }
+  window.addEventListener('load', task, { once: true });
+  return () => window.removeEventListener('load', task);
+}
+
 // Scroll to top on every route navigation
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -47,8 +57,16 @@ export default function App() {
 
   const [festive, setFestive] = useState(false);
 
-  useEffect(wakeBackend, []);
-  useEffect(() => setFestive(isNewYearSeason()), []);
+  // The first page must be visible at once; only later page changes fade in
+  const firstPath = useRef(pathname);
+  const navigated = useRef(false);
+  if (pathname !== firstPath.current) navigated.current = true;
+
+  // Extras wait until the page itself has loaded
+  useEffect(() => afterLoad(() => {
+    wakeBackend();
+    setFestive(isNewYearSeason());
+  }), []);
 
   return (
     <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900 selection:bg-brand-blue selection:text-white">
@@ -57,7 +75,7 @@ export default function App() {
       <PageLoader />
       <ScrollToTop />
       <Navbar />
-      <main key={pathname} className="flex-1 animate-fadeInUp">
+      <main key={pathname} className={`flex-1 ${navigated.current ? 'animate-fadeInUp' : ''}`}>
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />

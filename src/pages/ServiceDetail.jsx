@@ -30,7 +30,7 @@ export default function ServiceDetail() {
         <div className="flex flex-col sm:flex-row gap-3">
           <Link
             to="/contact"
-            className="px-6 py-4 rounded-xl bg-brand-blue hover:bg-blue-600 text-white font-bold text-sm flex items-center justify-center gap-2"
+            className="px-6 py-4 rounded-xl bg-[#0071c7] hover:bg-blue-600 text-white font-bold text-sm flex items-center justify-center gap-2"
           >
             Get Free Quote <ArrowRight className="w-4 h-4" />
           </Link>

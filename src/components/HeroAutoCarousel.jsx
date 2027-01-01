@@ -78,7 +78,7 @@ export default function HeroAutoCarousel() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           
           {/* Left Column: Headlines & CTAs (7 cols) */}
-          <div className="lg:col-span-7 space-y-6 animate-fadeInUp">
+          <div className="lg:col-span-7 space-y-6">
             
             {/* Main Headline */}
             <h1 className="text-3xl sm:text-5xl 2xl:text-6xl font-extrabold text-slate-900 tracking-tight leading-[1.12]">
@@ -165,7 +165,7 @@ export default function HeroAutoCarousel() {
                 </div>
 
                 <div className="absolute top-4 right-4 z-10 flex items-center gap-2">
-                  <span className="px-3 py-1.5 rounded-full bg-emerald-600 text-white text-xs font-bold shadow-lg hidden sm:inline-block">
+                  <span className="px-3 py-1.5 rounded-full bg-emerald-700 text-white text-xs font-bold shadow-lg hidden sm:inline-block lg:hidden xl:inline-block">
                     {active.metric}
                   </span>
                   <a

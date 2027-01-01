@@ -17,9 +17,9 @@ export default function About() {
           Company Profile & Engineering DNA
         </div>
         <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 tracking-tight">
-          Bridging the Gap Between <br />
+          About Aspire MediaTech:{' '}<br />
           <span className="text-gradient-blue-green">
-            Technology & Measurable Business Growth
+            Digital & Software Company in Lucknow
           </span>
         </h1>
         <p className="text-slate-600 text-base sm:text-lg max-w-3xl mx-auto leading-relaxed">
@@ -140,7 +140,7 @@ export default function About() {
             </p>
             <Link
               to="/contact"
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-brand-blue hover:bg-blue-600 text-white font-bold text-sm"
+              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#0071c7] hover:bg-blue-600 text-white font-bold text-sm"
             >
               <span>Talk to us about your project</span>
               <ArrowRight className="w-4 h-4" />

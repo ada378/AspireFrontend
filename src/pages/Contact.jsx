@@ -151,7 +151,7 @@ export default function Contact() {
                   href={companyInfo.whatsappLink}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs uppercase tracking-wider shadow-sm flex items-center justify-center gap-2 transition-all"
+                  className="w-full py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs uppercase tracking-wider shadow-sm flex items-center justify-center gap-2 transition-all"
                 >
                   <MessageCircle className="w-4 h-4" />
                   <span>Chat on WhatsApp Directly</span>
@@ -231,7 +231,7 @@ export default function Contact() {
 
                   <div>
                     <label className="block text-xs font-semibold text-slate-700 mb-1">Primary Requirement</label>
-                    <select
+                    <select aria-label="Primary Requirement"
                       value={formData.service}
                       onChange={(e) => setFormData({ ...formData, service: e.target.value })}
                       className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 text-xs focus:bg-white focus:border-[#008cf0] focus:ring-2 focus:ring-blue-100 focus:outline-none"
@@ -249,7 +249,7 @@ export default function Contact() {
 
                 <div>
                   <label className="block text-xs font-semibold text-slate-700 mb-1">Estimated Budget (Optional)</label>
-                  <select
+                  <select aria-label="Estimated Budget (Optional)"
                     value={formData.budget}
                     onChange={(e) => setFormData({ ...formData, budget: e.target.value })}
                     className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 text-xs focus:bg-white focus:border-[#008cf0] focus:ring-2 focus:ring-blue-100 focus:outline-none"
@@ -281,7 +281,7 @@ export default function Contact() {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full py-4 rounded-xl bg-[#008cf0] hover:bg-blue-600 text-white font-bold text-xs uppercase tracking-wider shadow-md flex items-center justify-center gap-2 transition-all cursor-pointer"
+                  className="w-full py-4 rounded-xl bg-[#0071c7] hover:bg-blue-600 text-white font-bold text-xs uppercase tracking-wider shadow-md flex items-center justify-center gap-2 transition-all cursor-pointer"
                 >
                   {loading ? (
                     <span>Submitting Inquiry...</span>
@@ -342,7 +342,7 @@ export default function Contact() {
                 href={companyInfo.directionsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-[#008cf0] hover:bg-blue-600 text-white text-xs font-bold transition-all shadow-md"
+                className="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-[#0071c7] hover:bg-blue-600 text-white text-xs font-bold transition-all shadow-md"
               >
                 <Navigation className="w-3.5 h-3.5 text-emerald-300" />
                 <span>Get Directions</span>

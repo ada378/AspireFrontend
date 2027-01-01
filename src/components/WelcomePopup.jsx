@@ -163,7 +163,7 @@ export default function WelcomePopup() {
             <button
               type="submit"
               disabled={submitting}
-              className="w-full py-3 rounded-lg bg-[#008cf0] hover:bg-blue-600 text-white font-bold text-sm transition-colors"
+              className="w-full py-3 rounded-lg bg-[#0071c7] hover:bg-blue-600 text-white font-bold text-sm transition-colors"
             >
               {submitting ? 'Submitting...' : 'Request Call Back'}
             </button>

@@ -20,7 +20,8 @@
         var s = document.createElement('script');
         s.async = true;
         s.src = 'https://www.googletagmanager.com/gtag/js?id=G-H5Q2SYQBXE';
-        document.head.appendChild(s);
+        // Load after the page so it does not slow down the first view
+        window.addEventListener('load', function () { document.head.appendChild(s); });
       }
     </script>
     <link rel="preload" href="/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />

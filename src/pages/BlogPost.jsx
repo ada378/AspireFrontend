@@ -87,7 +87,7 @@ export default function BlogPost() {
       <div className="pt-6 flex flex-col sm:flex-row gap-3">
         <Link
           to={`/services/${post.relatedService}`}
-          className="px-6 py-4 rounded-xl bg-brand-blue hover:bg-blue-600 text-white font-bold text-sm flex items-center justify-center gap-2"
+          className="px-6 py-4 rounded-xl bg-[#0071c7] hover:bg-blue-600 text-white font-bold text-sm flex items-center justify-center gap-2"
         >
           {post.relatedText} <ArrowRight className="w-4 h-4" />
         </Link>
